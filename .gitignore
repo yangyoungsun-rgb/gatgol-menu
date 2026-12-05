@@ -1,0 +1,13 @@
+.DS_Store
+.vercel
+node_modules/
+
+# Design references, handover archives & large print exports (kept locally)
+05_핀터레스트_레퍼런스/
+06_핀터레스트_주문서메뉴_레퍼런스/
+07_핀터레스트_앱주문메뉴UI_레퍼런스/
+갓골_다국어메뉴판_인수인계/
+*.pdf
+/*.png
+!assets/cutouts/*.png
+gatgol_mobile_app.html

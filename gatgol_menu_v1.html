@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>갓골 GATGOL KOREAN BBQ — Multilingual Editorial Menu</title>
+<style>
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --paper: #F3EFE6;
+    --paper-card: #EFEAE0;
+    --ink: #241F1B;
+    --ink-soft: #4F4740;
+    --ink-muted: #7C7266;
+    --terracotta: #9E472A;
+    --umber: #6A4F38;
+    --olive: #38553A;
+    --olive-bg: #E6ECE3;
+    --rule: #CFC5B4;
+    --rule-strong: #241F1B;
+  }
+
+  html, body {
+    width: 1240px;
+    height: 1754px;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @media print {
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+    }
+    .page {
+      transform: scale(0.64008);
+      transform-origin: top left;
+    }
+  }
+
+  .page {
+    position: relative;
+    width: 1240px;
+    height: 1754px;
+    padding: 42px 52px 38px 52px;
+    background-color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Subtle organic Japanese paper grain overlay */
+  .paper-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.36;
+    z-index: 0;
+  }
+
+  .content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  /* Top magazine micro-metadata strip */
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Hero Masthead */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0 12px 0;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .brand-en {
+    font-family: "DIN Condensed", "Avenir Next Condensed", sans-serif;
+    font-size: 92px;
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  .brand-kr-wrap {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .brand-emblem {
+    position: absolute;
+    top: -27px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .brand-kr {
+    font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-bbq {
+    font-family: "DIN Condensed", "Avenir Next Condensed", sans-serif;
+    font-size: 74px;
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  /* HACCP & Antibiotic-Free Trust Stamp */
+  .trust-stamp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .stamp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--olive);
+    color: #F7F5EE;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .stamp-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--olive);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* Double editorial rule + 4-lang certification ribbon */
+  .cert-ribbon {
+    border-top: 2.5px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 7px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+    margin-bottom: 20px;
+  }
+
+  .cert-dot {
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    display: inline-block;
+  }
+
+  /* Main 2-Column Editorial Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 608px 1fr;
+    gap: 0;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .col-pork {
+    padding-right: 26px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .col-hanwoo {
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Section Headers */
+  .sec-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 15px;
+  }
+
+  .sec-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .sec-en {
+    font-family: "DIN Condensed", "Avenir Next Condensed", sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: 0.04em;
+    color: var(--terracotta);
+  }
+
+  .col-hanwoo .sec-en {
+    color: var(--umber);
+  }
+
+  .sec-kr {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .sec-origin {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* Pork column internal layout: Menu list on left, Cutouts gallery on right */
+  .pork-body {
+    display: grid;
+    grid-template-columns: 348px 1fr;
+    gap: 32px;
+    flex: 1;
+    position: relative;
+  }
+
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .menu-item {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(207, 197, 180, 0.78);
+    position: relative;
+  }
+
+  .menu-item:last-child {
+    border-bottom: none;
+  }
+
+  .menu-item.featured {
+    background: rgba(158, 71, 42, 0.055);
+    border: 1px solid rgba(158, 71, 42, 0.28);
+    border-radius: 6px;
+    padding: 13px 14px 12px 14px;
+    margin-bottom: 4px;
+  }
+
+  .col-hanwoo .menu-item.featured {
+    background: rgba(106, 79, 56, 0.06);
+    border: 1px solid rgba(106, 79, 56, 0.28);
+    margin-bottom: 12px;
+  }
+
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .item-name-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .idx-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 1.2px solid var(--ink);
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .featured .idx-badge {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #FBF9F5;
+  }
+
+  .col-hanwoo .featured .idx-badge {
+    background: var(--umber);
+    border-color: var(--umber);
+  }
+
+  .name-kr {
+    font-size: 21.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .featured .name-kr {
+    font-size: 23.5px;
+  }
+
+  .tag-pill {
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2.5px 7px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .tag-best {
+    background: var(--terracotta);
+    color: #FAF7F0;
+  }
+
+  .tag-house {
+    border: 1px solid var(--olive);
+    color: var(--olive);
+    background: var(--olive-bg);
+  }
+
+  .tag-premium {
+    background: var(--umber);
+    color: #FAF7F0;
+  }
+
+  .price-col {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .price {
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 22.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .featured .price {
+    font-size: 24.5px;
+    color: var(--terracotta);
+  }
+
+  .col-hanwoo .featured .price {
+    color: var(--umber);
+  }
+
+  .weight {
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+
+  .item-langs {
+    padding-left: 28px;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lang-en {
+    font-size: 12.8px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.005em;
+    line-height: 1.25;
+  }
+
+  .lang-cjk {
+    font-family: "Hiragino Sans", "PingFang SC", "Pretendard", sans-serif;
+    font-size: 11.2px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.3;
+  }
+
+  .platter-cuts {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(158, 71, 42, 0.28);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--terracotta);
+    line-height: 1.38;
+  }
+
+  .col-hanwoo .platter-cuts {
+    border-top-color: rgba(106, 79, 56, 0.28);
+    color: var(--umber);
+  }
+
+  /* Pork Floating Cutout Gallery Column */
+  .pork-cutouts {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .cutout-card {
+    position: absolute;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cutout-img {
+    display: block;
+    filter: drop-shadow(0 8px 13px rgba(42, 32, 22, 0.16));
+  }
+
+  .cutout-caption {
+    margin-top: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: rgba(243, 239, 230, 0.92);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .cap-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "DIN Alternate", sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+
+  /* Dynamic exact-coordinate SVG overlay */
+  .pointer-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+    overflow: visible;
+  }
+
+  /* Hanwoo Visual Gallery */
+  .hanwoo-gallery {
+    position: relative;
+    flex: 1;
+    min-height: 555px;
+    margin: 2px 0 8px 0;
+  }
+
+  .hw-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hw-deungsim {
+    top: 12px;
+    right: 2px;
+  }
+
+  .hw-chaekkeut {
+    top: 218px;
+    left: 6px;
+  }
+
+  .hw-galbisal {
+    top: 378px;
+    right: 4px;
+  }
+
+  .hw-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0;
+  }
+
+  .hw-label-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .hw-label-sub {
+    padding-left: 22px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .hanwoo-list {
+    border-top: 1px solid var(--rule);
+    padding-top: 4px;
+  }
+
+  .hanwoo-list .menu-item {
+    padding: 10px 0;
+  }
+
+  /* Bottom Editorial Strip: Add-ons + Drinks */
+  .bottom-section {
+    margin-top: 18px;
+    border-top: 2px solid var(--ink);
+    padding-top: 15px;
+    display: grid;
+    grid-template-columns: 608px 1fr;
+    gap: 0;
+  }
+
+  .bottom-left {
+    padding-right: 26px;
+    border-right: 1px solid var(--rule);
+  }
+
+  .bottom-right {
+    padding-left: 26px;
+  }
+
+  .sub-sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .sub-sec-en {
+    font-family: "DIN Condensed", "Avenir Next Condensed", sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .sub-sec-kr {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-soft);
+  }
+
+  .sub-sec-cjk {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .addon-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 12px;
+  }
+
+  .addon-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+
+  .addon-img {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 4px 7px rgba(42, 32, 22, 0.16));
+  }
+
+  .addon-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .addon-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .addon-kr {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .addon-price {
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--terracotta);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .addon-en {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-top: 2px;
+    line-height: 1.25;
+  }
+
+  .addon-cjk {
+    font-size: 10.2px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-top: 1px;
+    line-height: 1.25;
+  }
+
+  /* Drinks 2x2 Grid */
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 22px;
+    row-gap: 9px;
+  }
+
+  .drink-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(207, 197, 180, 0.8);
+    gap: 8px;
+  }
+
+  .drink-row:nth-child(3),
+  .drink-row:nth-child(4) {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .drink-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .drink-name-kr {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .drink-langs {
+    font-size: 10.2px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.25;
+    margin-top: 1px;
+  }
+
+  .drink-price {
+    font-family: "DIN Alternate", "Pretendard", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  /* Framed Editorial Trust Footer */
+  .footer-box {
+    margin-top: 15px;
+    border: 1px solid var(--rule);
+    background: rgba(255, 253, 248, 0.45);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-trust {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .footer-trust-kr {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--olive);
+  }
+
+  .footer-trust-multi {
+    font-size: 9.8px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .footer-store {
+    text-align: right;
+    flex-shrink: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: 16px;
+  }
+
+  .footer-store-name {
+    font-family: "DIN Condensed", "Pretendard", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+
+  .footer-store-addr {
+    font-size: 10.2px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    line-height: 1.35;
+  }
+
+  /* Delicate editorial botanical accents */
+  .botanical-accent {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.88;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Organic warm Japanese stone paper texture -->
+  <svg class="paper-grain" xmlns="http://www.w3.org/2000/svg" width="1240" height="1754">
+    <filter id="paperNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 0.56
+        0 0 0 0 0.50
+        0 0 0 0 0.40
+        0 0 0 0.14 0"/>
+    </filter>
+    <rect width="1240" height="1754" filter="url(#paperNoise)" />
+  </svg>
+
+  <div class="content">
+    <!-- Top Editorial Magazine Meta Bar -->
+    <div class="meta-bar">
+      <span>SINDANG-DONG, SEOUL · DASAN-RO 128-14 · KOREAN CHARCOAL BBQ</span>
+      <span>ALL PRICES INCLUDE VAT · NO TIPPING REQUIRED · 税込・チップ不要 · 含税无小费</span>
+    </div>
+
+    <!-- Hero Masthead -->
+    <header class="masthead">
+      <div class="brand-lockup">
+        <span class="brand-en">GATGOL</span>
+        <span class="brand-kr-wrap">
+          <svg class="brand-emblem" width="44" height="24" viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 11C12 6.8 16.5 4 22 4C27.5 4 32 6.8 32 11C32 15.8 27.8 20 22 20C16.2 20 12 15.8 12 11Z" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.5"/>
+            <path d="M14 7.5L10.5 3.8C9.8 5.8 10.3 8.2 12.2 9.4" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 7.5L33.5 3.8C34.2 5.8 33.7 8.2 31.8 9.4" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="18.3" cy="10.8" r="1.2" fill="#241F1B"/>
+            <circle cx="25.7" cy="10.8" r="1.2" fill="#241F1B"/>
+            <ellipse cx="22" cy="14.6" rx="4.2" ry="2.6" fill="#E8B9A6" stroke="#241F1B" stroke-width="1.3"/>
+            <circle cx="20.6" cy="14.6" r="0.85" fill="#241F1B"/>
+            <circle cx="23.4" cy="14.6" r="0.85" fill="#241F1B"/>
+          </svg>
+          <span class="brand-kr">갓골</span>
+        </span>
+        <span class="brand-bbq">KOREAN BBQ</span>
+      </div>
+
+      <div class="trust-stamp">
+        <div class="stamp-pill">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M10 1.8L12.3 3.4L15.1 3.3L16 6L18.2 7.8L17.4 10.5L18.2 13.2L16 15L15.1 17.7L12.3 17.6L10 19.2L7.7 17.6L4.9 17.7L4 15L1.8 13.2L2.6 10.5L1.8 7.8L4 6L4.9 3.3L7.7 3.4L10 1.8Z" stroke="#F7F5EE" stroke-width="1.5"/>
+            <path d="M6.8 10.4L9 12.6L13.5 8" stroke="#F7F5EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>HACCP · 무항생제 돼지</span>
+        </div>
+        <span class="stamp-sub">100% Certified Domestic Pork</span>
+      </div>
+    </header>
+
+    <!-- 4-Language Certification Hairline Ribbon -->
+    <div class="cert-ribbon">
+      <span>국내산 HACCP · 무항생제 인증</span>
+      <span class="cert-dot"></span>
+      <span>HACCP &amp; Antibiotic-Free Pork</span>
+      <span class="cert-dot"></span>
+      <span>HACCP・無抗生剤認証豚肉</span>
+      <span class="cert-dot"></span>
+      <span>HACCP·无抗生素韩国猪肉</span>
+    </div>
+
+    <!-- Main 2-Column Editorial Menu -->
+    <main class="main-grid">
+      <!-- LEFT COLUMN: PORK -->
+      <section class="col-pork">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <svg width="34" height="22" viewBox="0 0 38 24" fill="none" style="align-self:center;">
+              <path d="M9 12.5C9 7.8 13.8 5 20 5C26.5 5 31 7.8 31 12.2C31 16.4 27 18.8 20.5 18.8C14.2 18.8 9 16.5 9 12.5Z" fill="#EBD7C8" stroke="#9E472A" stroke-width="1.4"/>
+              <path d="M9.5 11.2L6.2 10.4L5.8 13.4L9.2 13.8" fill="#EBD7C8" stroke="#9E472A" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M12.5 7.2L10.8 4.4L14.5 5.8" fill="#EBD7C8" stroke="#9E472A" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M31 11.2C33 10.5 34.4 11.8 33.4 13.2C32.5 14.3 33.8 15 35 14.2" stroke="#9E472A" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="14" y1="18.2" x2="14" y2="21.5" stroke="#9E472A" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="17.5" y1="18.6" x2="17.5" y2="21.5" stroke="#9E472A" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="24.5" y1="18.6" x2="24.5" y2="21.5" stroke="#9E472A" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="27.5" y1="18" x2="27.5" y2="21.5" stroke="#9E472A" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="11.8" cy="10.2" r="0.9" fill="#9E472A"/>
+            </svg>
+            <span class="sec-en">PORK</span>
+            <span class="sec-kr">돼지고기</span>
+          </div>
+          <span class="sec-origin">국내산 · 豚肉 · 猪肉</span>
+        </div>
+
+        <div class="pork-body" id="pork-body">
+          <!-- Dynamically calculated exact SVG dot-hairline pointers -->
+          <svg class="pointer-svg" id="pork-pointers"></svg>
+
+          <!-- Left Track: 7 Pork Menu Items -->
+          <div class="menu-list">
+            <!-- 01 돼지모듬 -->
+            <div class="menu-item featured">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">01</span>
+                  <span class="name-kr">돼지모듬</span>
+                  <span class="tag-pill tag-best">BEST</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">69,000</div>
+                  <div class="weight">700g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">Assorted Pork Platter</div>
+                <div class="lang-cjk">豚肉盛り合わせ · 烤猪肉拼盘</div>
+                <div class="platter-cuts">항정살 · 목살 · 삼겹살 · 가브리살<br/>Pork Jowl · Shoulder · Belly · Shoulder Loin</div>
+              </div>
+            </div>
+
+            <!-- 02 생삼겹살 -->
+            <div class="menu-item" id="row-p02">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">02</span>
+                  <span class="name-kr">생삼겹살</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">17,000</div>
+                  <div class="weight">150g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">Samgyeopsal (Pork Belly)</div>
+                <div class="lang-cjk">サムギョプサル（豚バラ） · 五花肉</div>
+              </div>
+            </div>
+
+            <!-- 03 생목살 -->
+            <div class="menu-item" id="row-p03">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">03</span>
+                  <span class="name-kr">생목살</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">17,000</div>
+                  <div class="weight">150g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">Moksal (Pork Shoulder)</div>
+                <div class="lang-cjk">モクサル（豚肩ロース） · 梅花肉（猪肩肉）</div>
+              </div>
+            </div>
+
+            <!-- 04 생항정살 -->
+            <div class="menu-item" id="row-p04">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">04</span>
+                  <span class="name-kr">생항정살</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">21,000</div>
+                  <div class="weight">150g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">Hangjeongsal (Pork Jowl)</div>
+                <div class="lang-cjk">ハンジョンサル（豚トロ） · 猪颈背肉（松阪肉）</div>
+              </div>
+            </div>
+
+            <!-- 05 생가브리살 -->
+            <div class="menu-item" id="row-p05">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">05</span>
+                  <span class="name-kr">생가브리살</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">19,000</div>
+                  <div class="weight">150g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">Gabrisal (Pork Shoulder Loin)</div>
+                <div class="lang-cjk">ガブリサル（希少部位） · 猪背肩肉（稀有部位）</div>
+              </div>
+            </div>
+
+            <!-- 06 수제 양념갈비 -->
+            <div class="menu-item" id="row-p06">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">06</span>
+                  <span class="name-kr">수제 양념갈비</span>
+                  <span class="tag-pill tag-house">수제</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">18,000</div>
+                  <div class="weight">250g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">House-Marinated Pork Ribs</div>
+                <div class="lang-cjk">手作り味付け豚カルビ · 手工秘制调味猪排</div>
+              </div>
+            </div>
+
+            <!-- 07 수제 양념꼬리살 -->
+            <div class="menu-item" id="row-p07">
+              <div class="item-top">
+                <div class="item-name-row">
+                  <span class="idx-badge">07</span>
+                  <span class="name-kr">수제 양념꼬리살</span>
+                  <span class="tag-pill tag-house">수제</span>
+                </div>
+                <div class="price-col">
+                  <div class="price">18,000</div>
+                  <div class="weight">200g</div>
+                </div>
+              </div>
+              <div class="item-langs">
+                <div class="lang-en">House-Marinated Pork Tail Meat</div>
+                <div class="lang-cjk">手作り味付け豚テール肉 · 手工秘制调味猪尾肉</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Track: Clean Floating Pork Cutout Gallery -->
+          <div class="pork-cutouts">
+            <div class="cutout-card" id="img-p02" style="top: 66px;">
+              <img class="cutout-img" src="assets/cutouts/pork_samgyeopsal.png" alt="생삼겹살" style="width: 170px; transform: rotate(-5deg);" />
+              <div class="cutout-caption"><span class="cap-num">02</span> 생삼겹살 · Belly</div>
+            </div>
+
+            <div class="cutout-card" id="img-p03" style="top: 304px;">
+              <img class="cutout-img" src="assets/cutouts/pork_moksal.png" alt="생목살" style="width: 158px; transform: rotate(4deg);" />
+              <div class="cutout-caption"><span class="cap-num">03</span> 생목살 · Shoulder</div>
+            </div>
+
+            <div class="cutout-card" id="img-p04" style="top: 540px;">
+              <img class="cutout-img" src="assets/cutouts/pork_hangjeongsal.png" alt="생항정살" style="width: 170px; transform: rotate(-4deg);" />
+              <div class="cutout-caption"><span class="cap-num">04</span> 생항정살 · Jowl</div>
+            </div>
+
+            <div class="cutout-card" id="img-p06" style="top: 786px;">
+              <img class="cutout-img" src="assets/cutouts/pork_yangnyeom_galbi.png" alt="수제 양념갈비" style="width: 168px; transform: rotate(3deg);" />
+              <div class="cutout-caption"><span class="cap-num">06</span> 수제 양념갈비</div>
+            </div>
+
+            <!-- Subtle botanical garlic & perilla leaf line art at bottom of cutout track -->
+            <svg class="botanical-accent" style="bottom: 8px; left: 50%; transform: translateX(-50%);" width="144" height="40" viewBox="0 0 144 40" fill="none">
+              <path d="M22 33C15 26 15 13 25 8C35 13 35 26 28 33C26 35 24 35 22 33Z" fill="#DCE5D4" stroke="#4D6644" stroke-width="1.2"/>
+              <path d="M25 10V36M25 17L20 14M25 23L19 21M25 19L30 16M25 25L31 23" stroke="#4D6644" stroke-width="1" stroke-linecap="round"/>
+              <path d="M74 32C67 32 64 26 67 19C69 14 72 11 74 8C76 11 79 14 81 19C84 26 81 32 74 32Z" fill="#EFE7D8" stroke="#7A6D5C" stroke-width="1.2"/>
+              <path d="M74 9C72 18 72 25 74 32M74 9C77 18 77 25 74 32" stroke="#7A6D5C" stroke-width="0.9"/>
+              <circle cx="106" cy="22" r="1.4" fill="#8C8070"/>
+              <circle cx="113" cy="26" r="1.1" fill="#8C8070"/>
+              <circle cx="119" cy="20" r="1.5" fill="#8C8070"/>
+              <circle cx="126" cy="25" r="1.1" fill="#8C8070"/>
+              <circle cx="111" cy="17" r="1" fill="#8C8070"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: HANWOO -->
+      <section class="col-hanwoo">
+        <div class="sec-header">
+          <div class="sec-title-group">
+            <svg width="36" height="23" viewBox="0 0 40 25" fill="none" style="align-self:center;">
+              <path d="M10 10C10 7.2 14 6 22 6C28.5 6 33 7.5 33 11.8C33 15.8 29 17.5 22 17.5C14.5 17.5 10 15.5 10 10Z" fill="#E6DDD0" stroke="#6A4F38" stroke-width="1.4"/>
+              <path d="M10.5 9.5L6.5 8.5L5.5 12.2L9.5 13.5" fill="#E6DDD0" stroke="#6A4F38" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M8.5 7.5C7 5.5 7.2 4 8.5 3.6" stroke="#6A4F38" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M11.2 7.2C10.5 5 11.4 3.8 12.6 4" stroke="#6A4F38" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M33 10.5C35.2 11 36 13.5 35.4 16.5" stroke="#6A4F38" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="14" y1="17" x2="14" y2="22" stroke="#6A4F38" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="17.5" y1="17.5" x2="17.5" y2="22" stroke="#6A4F38" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="25.5" y1="17.5" x2="25.5" y2="22" stroke="#6A4F38" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="29" y1="17" x2="29" y2="22" stroke="#6A4F38" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8.6" cy="10.2" r="0.85" fill="#6A4F38"/>
+            </svg>
+            <span class="sec-en">HANWOO</span>
+            <span class="sec-kr">한우</span>
+          </div>
+          <span class="sec-origin">국내산 한우 · 韓牛 · 韩牛</span>
+        </div>
+
+        <!-- 01 한우모듬 Featured Platter -->
+        <div class="menu-item featured">
+          <div class="item-top">
+            <div class="item-name-row">
+              <span class="idx-badge">01</span>
+              <span class="name-kr">한우모듬</span>
+              <span class="tag-pill tag-premium">PREMIUM</span>
+            </div>
+            <div class="price-col">
+              <div class="price">119,000</div>
+              <div class="weight">450g</div>
+            </div>
+          </div>
+          <div class="item-langs">
+            <div class="lang-en">Assorted Hanwoo Platter</div>
+            <div class="lang-cjk">韓牛盛り合わせ · 韩牛拼盘</div>
+            <div class="platter-cuts">등심 · 채끝 · 갈비살 · Ribeye · Striploin · Rib Finger</div>
+          </div>
+        </div>
+
+        <!-- Hanwoo Editorial Gallery Cutout Showcase -->
+        <div class="hanwoo-gallery" id="hanwoo-gallery">
+          <svg class="pointer-svg" id="hanwoo-pointers"></svg>
+
+          <!-- 02 등심 Cutout + Editorial Label -->
+          <div class="hw-label" id="lbl-h02" style="top: 88px; left: 4px;">
+            <div class="hw-label-title"><span class="cap-num" style="background:#6A4F38;">02</span> 등심</div>
+            <div class="hw-label-sub">Ribeye · リブロース</div>
+          </div>
+          <div class="hw-item hw-deungsim" id="img-h02">
+            <img class="cutout-img" src="assets/cutouts/hanwoo_deungsim.png" alt="한우 등심" style="width: 282px; transform: rotate(-4deg);" />
+          </div>
+
+          <!-- 03 채끝 Cutout + Editorial Label -->
+          <div class="hw-item hw-chaekkeut" id="img-h03">
+            <img class="cutout-img" src="assets/cutouts/hanwoo_chaekkeut.png" alt="한우 채끝" style="width: 286px; transform: rotate(3deg);" />
+          </div>
+          <div class="hw-label" id="lbl-h03" style="top: 266px; right: 2px; align-items: flex-end; text-align: right;">
+            <div class="hw-label-title">채끝 <span class="cap-num" style="background:#6A4F38;">03</span></div>
+            <div class="hw-label-sub" style="padding-left:0; padding-right: 22px;">Striploin · サーロイン</div>
+          </div>
+
+          <!-- 04 갈비살 Cutout + Editorial Label -->
+          <div class="hw-label" id="lbl-h04" style="top: 446px; left: 4px;">
+            <div class="hw-label-title"><span class="cap-num" style="background:#6A4F38;">04</span> 갈비살</div>
+            <div class="hw-label-sub">Rib Finger · 中落ちカルビ</div>
+          </div>
+          <div class="hw-item hw-galbisal" id="img-h04">
+            <img class="cutout-img" src="assets/cutouts/hanwoo_galbisal.png" alt="한우 갈비살" style="width: 274px; transform: rotate(-3deg);" />
+          </div>
+        </div>
+
+        <!-- Clean Tabular Hanwoo Single Cuts List -->
+        <div class="hanwoo-list">
+          <div class="menu-item">
+            <div class="item-top">
+              <div class="item-name-row">
+                <span class="idx-badge">02</span>
+                <span class="name-kr">등심</span>
+              </div>
+              <div class="price-col">
+                <div class="price">43,000</div>
+                <div class="weight">150g</div>
+              </div>
+            </div>
+            <div class="item-langs">
+              <div class="lang-en">Hanwoo Ribeye (Deungsim)</div>
+              <div class="lang-cjk">韓牛リブロース（トゥンシム） · 韩牛肉眼</div>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-top">
+              <div class="item-name-row">
+                <span class="idx-badge">03</span>
+                <span class="name-kr">채끝</span>
+              </div>
+              <div class="price-col">
+                <div class="price">43,000</div>
+                <div class="weight">150g</div>
+              </div>
+            </div>
+            <div class="item-langs">
+              <div class="lang-en">Hanwoo Striploin (Chaekkeut)</div>
+              <div class="lang-cjk">韓牛サーロイン（チェクッ） · 韩牛西冷（外脊）</div>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="item-top">
+              <div class="item-name-row">
+                <span class="idx-badge">04</span>
+                <span class="name-kr">갈비살</span>
+              </div>
+              <div class="price-col">
+                <div class="price">43,000</div>
+                <div class="weight">150g</div>
+              </div>
+            </div>
+            <div class="item-langs">
+              <div class="lang-en">Hanwoo Rib Finger (Galbisal)</div>
+              <div class="lang-cjk">韓牛中落ちカルビ（カルビサル） · 韩牛肋条肉</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Editorial Strip: Add-ons & Drinks -->
+    <section class="bottom-section">
+      <!-- Left: Add-On Dishes with Photorealistic Cutouts -->
+      <div class="bottom-left">
+        <div class="sub-sec-head">
+          <span class="sub-sec-en">ADD-ON</span>
+          <span class="sub-sec-kr">추가메뉴</span>
+          <span class="sub-sec-cjk">追加メニュー · 追加配菜</span>
+        </div>
+        <div class="addon-grid">
+          <div class="addon-card">
+            <img class="addon-img" src="assets/cutouts/side_kkeopdegi.png" alt="껍데기" />
+            <div class="addon-info">
+              <div class="addon-top">
+                <span class="addon-kr">껍데기</span>
+                <span class="addon-price">8,000</span>
+              </div>
+              <div class="addon-en">Grilled Pork Skin</div>
+              <div class="addon-cjk">豚の皮焼き · 烤猪皮</div>
+            </div>
+          </div>
+
+          <div class="addon-card">
+            <img class="addon-img" src="assets/cutouts/side_naengmyeon.png" alt="후식냉면" />
+            <div class="addon-info">
+              <div class="addon-top">
+                <span class="addon-kr">후식냉면 <span style="font-size:11.5px;font-weight:600;color:var(--ink-muted);">(물/비빔)</span></span>
+                <span class="addon-price">5,000</span>
+              </div>
+              <div class="addon-en">Cold Noodles (Mul / Bibim)</div>
+              <div class="addon-cjk">〆の冷麺（水／ビビン） · 餐后冷面（水／拌）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Drinks & Corkage -->
+      <div class="bottom-right">
+        <div class="sub-sec-head">
+          <span class="sub-sec-en">DRINKS</span>
+          <span class="sub-sec-kr">음료 · 주류</span>
+          <span class="sub-sec-cjk">ドリンク · 酒水饮料</span>
+        </div>
+        <div class="drinks-grid">
+          <div class="drink-row">
+            <div class="drink-left">
+              <svg width="16" height="28" viewBox="0 0 18 32" fill="none">
+                <path d="M7 2H11V8L14 13V28C14 29.2 13 30 11.8 30H6.2C5 30 4 29.2 4 28V13L7 8V2Z" fill="#CFE0C7" stroke="#38553A" stroke-width="1.3"/>
+                <rect x="5.5" y="16" width="7" height="7" rx="1" fill="#F3EFE6" stroke="#38553A" stroke-width="1"/>
+              </svg>
+              <div>
+                <div class="drink-name-kr">소주</div>
+                <div class="drink-langs">Soju · 韓国焼酎 · 韩国烧酒</div>
+              </div>
+            </div>
+            <div class="drink-price">5,000</div>
+          </div>
+
+          <div class="drink-row">
+            <div class="drink-left">
+              <svg width="18" height="28" viewBox="0 0 20 32" fill="none">
+                <path d="M4 11H15V27C15 28.5 13.8 29.5 12.2 29.5H6.8C5.2 29.5 4 28.5 4 27V11Z" fill="#EDD7A3" stroke="#7A5A2B" stroke-width="1.3"/>
+                <path d="M15 14H17.5C18.5 14 19 14.8 19 16V22C19 23.2 18.5 24 17.5 24H15" stroke="#7A5A2B" stroke-width="1.3"/>
+                <path d="M3.5 11C3 8.5 5 7 7 7.8C8 6 11.5 6 12.5 7.8C14.5 7 16.5 8.5 15.5 11H3.5Z" fill="#FAF7F0" stroke="#7A5A2B" stroke-width="1.2"/>
+              </svg>
+              <div>
+                <div class="drink-name-kr">맥주</div>
+                <div class="drink-langs">Beer · ビール · 啤酒</div>
+              </div>
+            </div>
+            <div class="drink-price">5,000</div>
+          </div>
+
+          <div class="drink-row">
+            <div class="drink-left">
+              <svg width="16" height="28" viewBox="0 0 18 32" fill="none">
+                <path d="M4.5 10H13.5L12.5 28C12.4 29.2 11.5 29.8 10.4 29.8H7.6C6.5 29.8 5.6 29.2 5.5 28L4.5 10Z" fill="#DFD8CA" stroke="#5A5248" stroke-width="1.3"/>
+                <line x1="10.5" y1="3" x2="9.2" y2="10" stroke="#5A5248" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="8" cy="18" r="1" fill="#5A5248"/>
+                <circle cx="10.5" cy="22" r="1.2" fill="#5A5248"/>
+              </svg>
+              <div>
+                <div class="drink-name-kr">음료</div>
+                <div class="drink-langs">Soft Drink · ソフトドリンク · 软饮</div>
+              </div>
+            </div>
+            <div class="drink-price">2,000</div>
+          </div>
+
+          <div class="drink-row">
+            <div class="drink-left">
+              <svg width="16" height="28" viewBox="0 0 18 32" fill="none">
+                <path d="M7.5 3H10.5V10L13.5 14.5V28C13.5 29 12.6 29.8 11.5 29.8H6.5C5.4 29.8 4.5 29 4.5 28V14.5L7.5 10V3Z" fill="#E6D5CC" stroke="#9E472A" stroke-width="1.3"/>
+                <line x1="7.5" y1="6.5" x2="10.5" y2="6.5" stroke="#9E472A" stroke-width="1.2"/>
+              </svg>
+              <div>
+                <div class="drink-name-kr">외부술반입</div>
+                <div class="drink-langs">Corkage · 持ち込み料 · 开瓶费</div>
+              </div>
+            </div>
+            <div class="drink-price">10,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Framed Editorial Trust Footer -->
+    <footer class="footer-box">
+      <div class="footer-trust">
+        <div class="footer-trust-kr">✓ 저희 업소는 국내산 HACCP 및 무항생제 인증을 받은 돼지고기만 판매합니다. 안심하고 드세요.</div>
+        <div class="footer-trust-multi">
+          HACCP-certified, antibiotic-free domestic pork only. · 当店ではHACCP・無抗生剤認証豚肉のみをご提供。 · 本店仅选用HACCP及无抗生素认证韩国本土猪肉。
+        </div>
+      </div>
+      <div class="footer-store">
+        <div class="footer-store-name">GATGOL · 갓골</div>
+        <div class="footer-store-addr">서울 중구 다산로 128-14 1층 (신당동)<br/>TEL 0507-1389-5684</div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  }
+
+  function drawOrthogonal(svg, x1, y1, x2, y2, midX, startColor, endColor) {
+    const pts = Math.abs(y1 - y2) < 4
+      ? `${x1},${y1} ${x2},${y1}`
+      : `${x1},${y1} ${midX},${y1} ${midX},${y2} ${x2},${y2}`;
+    svg.appendChild(el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: "#8A7E6E",
+      "stroke-width": "1.15"
+    }));
+    svg.appendChild(el("circle", { cx: x1, cy: y1, r: "2.8", fill: startColor }));
+    svg.appendChild(el("circle", { cx: x2, cy: Math.abs(y1 - y2) < 4 ? y1 : y2, r: "2.8", fill: endColor }));
+  }
+
+  function renderPointers() {
+    // 1. Pork pointers: right edge of each menu row -> left edge of its cutout image
+    const porkWrap = document.getElementById("pork-body");
+    const porkSvg = document.getElementById("pork-pointers");
+    const pb = porkWrap.getBoundingClientRect();
+    porkSvg.setAttribute("viewBox", `0 0 ${pb.width} ${pb.height}`);
+    porkSvg.innerHTML = "";
+
+    const porkPairs = [
+      { row: "row-p02", card: "img-p02", midOffset: 15 },
+      { row: "row-p03", card: "img-p03", midOffset: 15 },
+      { row: "row-p04", card: "img-p04", midOffset: 15 },
+      { row: "row-p06", card: "img-p06", midOffset: 15 }
+    ];
+
+    for (const p of porkPairs) {
+      const rEl = document.getElementById(p.row);
+      const cImg = document.querySelector(`#${p.card} img`);
+      const rr = rEl.getBoundingClientRect();
+      const ir = cImg.getBoundingClientRect();
+      const x1 = rr.right - pb.left + 10;
+      const y1 = rr.top - pb.top + 26;
+      const x2 = ir.left - pb.left - 8;
+      const y2 = ir.top - pb.top + ir.height * 0.5;
+      const midX = x1 + (x2 - x1) * 0.5;
+      drawOrthogonal(porkSvg, x1, y1, x2, y2, midX, "#9E472A", "#241F1B");
+    }
+
+    // 2. Hanwoo gallery pointers: label edge -> steak cutout edge
+    const hwWrap = document.getElementById("hanwoo-gallery");
+    const hwSvg = document.getElementById("hanwoo-pointers");
+    const hb = hwWrap.getBoundingClientRect();
+    hwSvg.setAttribute("viewBox", `0 0 ${hb.width} ${hb.height}`);
+    hwSvg.innerHTML = "";
+
+    // 02 등심 (label left -> steak right)
+    {
+      const lr = document.getElementById("lbl-h02").getBoundingClientRect();
+      const ir = document.querySelector("#img-h02 img").getBoundingClientRect();
+      const x1 = lr.right - hb.left + 10;
+      const y = lr.top - hb.top + 14;
+      const x2 = ir.left - hb.left - 8;
+      drawOrthogonal(hwSvg, x1, y, x2, y, (x1 + x2) / 2, "#6A4F38", "#241F1B");
+    }
+    // 03 채끝 (label right -> steak left)
+    {
+      const lr = document.getElementById("lbl-h03").getBoundingClientRect();
+      const ir = document.querySelector("#img-h03 img").getBoundingClientRect();
+      const x1 = lr.left - hb.left - 10;
+      const y = lr.top - hb.top + 14;
+      const x2 = ir.right - hb.left + 8;
+      drawOrthogonal(hwSvg, x1, y, x2, y, (x1 + x2) / 2, "#6A4F38", "#241F1B");
+    }
+    // 04 갈비살 (label left -> steak right)
+    {
+      const lr = document.getElementById("lbl-h04").getBoundingClientRect();
+      const ir = document.querySelector("#img-h04 img").getBoundingClientRect();
+      const x1 = lr.right - hb.left + 10;
+      const y = lr.top - hb.top + 14;
+      const x2 = ir.left - hb.left - 8;
+      drawOrthogonal(hwSvg, x1, y, x2, y, (x1 + x2) / 2, "#6A4F38", "#241F1B");
+    }
+  }
+
+  window.addEventListener("load", renderPointers);
+  if (document.readyState === "complete") renderPointers();
+})();
+</script>
+</body>
+</html>

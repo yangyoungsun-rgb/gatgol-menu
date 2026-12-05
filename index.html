@@ -1,0 +1,3046 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#F3EFE6" />
+<meta name="description" content="서울 신당동 국내산 HACCP·무항생제 돼지고기 및 한우 전문점 갓골(GATGOL KOREAN BBQ) 다국어 모바일 주문 메뉴판 (한국어/EN/日本語/中文)" />
+<title>갓골 GATGOL KOREAN BBQ — 모바일 주문 메뉴판</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" />
+<style>
+  :root {
+    --paper: #F3EFE6;
+    --paper-deep: #EAE3D5;
+    --card: #FAF7F1;
+    --card-border: #E2D9C9;
+    --ink: #241F1B;
+    --ink-soft: #544C44;
+    --ink-muted: #847A6E;
+    --terracotta: #9E472A;
+    --terracotta-soft: rgba(158, 71, 42, 0.09);
+    --umber: #6A4F38;
+    --umber-soft: rgba(106, 79, 56, 0.09);
+    --olive: #38553A;
+    --olive-bg: #E7EEE4;
+    --shadow-sm: 0 2px 8px rgba(36, 31, 27, 0.05);
+    --shadow-md: 0 8px 24px rgba(36, 31, 27, 0.10);
+    --shadow-lg: 0 18px 44px rgba(36, 31, 27, 0.22);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Hiragino Sans", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: "DIN Condensed", "Oswald", "Avenir Next Condensed", "Pretendard Variable", sans-serif;
+    --font-num: "DIN Alternate", "Oswald", "Pretendard Variable", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: #DDD5C7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Desktop Stage Wrapper (auto-flattens on real mobile screens) */
+  .stage {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,252,245,0.65), transparent 50%),
+      radial-gradient(circle at 85% 85%, rgba(158,71,42,0.08), transparent 48%),
+      #DDD5C7;
+  }
+
+  .phone-shell {
+    position: relative;
+    width: 393px;
+    height: 852px;
+    max-height: calc(100vh - 40px);
+    background: var(--paper);
+    border-radius: 44px;
+    box-shadow:
+      0 26px 65px rgba(36, 31, 27, 0.24),
+      0 0 0 10px #1F1B18,
+      0 0 0 11.5px #4A433C;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Clean frame mode for automated screenshots (?frame=clean) */
+  body.clean-frame {
+    background: var(--paper);
+  }
+  body.clean-frame .stage {
+    padding: 0;
+    background: var(--paper);
+    display: block;
+  }
+  body.clean-frame .phone-shell {
+    width: 393px;
+    height: 852px;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (max-width: 480px) {
+    html, body { background: var(--paper); }
+    .stage { padding: 0; display: block; background: var(--paper); }
+    .phone-shell {
+      width: 100%;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .ios-notch { display: none !important; }
+  }
+
+  /* Subtle top status bar */
+  .ios-status {
+    height: 44px;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+  .ios-notch {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 28px;
+    background: #1B1816;
+    border-radius: 999px;
+  }
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* App Sticky Header */
+  .app-header {
+    background: var(--paper);
+    padding: 8px 18px 10px 18px;
+    border-bottom: 1px solid rgba(207, 197, 180, 0.7);
+    flex-shrink: 0;
+    z-index: 18;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .brand-mini {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .brand-mini-en {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 0.9;
+    color: var(--ink);
+  }
+
+  .brand-mini-kr {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--terracotta);
+    letter-spacing: -0.02em;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .table-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--ink);
+    color: #FAF7F1;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-family: var(--font-num);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+  }
+
+  .history-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .history-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 999px;
+    background: var(--terracotta);
+    color: #FFF;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .history-dot.show { display: inline-flex; }
+
+  /* 4-Language Switcher Bar */
+  .lang-bar {
+    margin-top: 9px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--paper-deep);
+    padding: 3px;
+    border-radius: 11px;
+  }
+
+  .lang-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5.5px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .lang-btn.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 4px rgba(36, 31, 27, 0.1);
+  }
+
+  /* Search Input */
+  .search-wrap {
+    margin-top: 9px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 36px;
+    border-radius: 11px;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    padding: 0 34px 0 35px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-input::placeholder { color: var(--ink-muted); }
+  .search-input:focus { border-color: var(--terracotta); }
+
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: var(--paper-deep);
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  /* Category Filter Chips */
+  .cat-scroll {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 18px 8px 18px;
+    background: var(--paper);
+    flex-shrink: 0;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(207, 197, 180, 0.55);
+  }
+  .cat-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-chip {
+    flex-shrink: 0;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.15s ease;
+  }
+
+  .cat-chip.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FAF7F1;
+  }
+
+  /* Scrollable Main Feed */
+  .app-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 18px 104px 18px;
+    scrollbar-width: none;
+  }
+  .app-body::-webkit-scrollbar { display: none; }
+
+  /* Trust Hero Banner (HACCP & Antibiotic-Free) */
+  .trust-banner {
+    background: linear-gradient(135deg, #2E4831 0%, #3E5E41 100%);
+    color: #F7F5EE;
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trust-banner::after {
+    content: "";
+    position: absolute;
+    right: -18px;
+    top: -18px;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+  }
+
+  .trust-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .trust-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-num);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #C9DEC4;
+    text-transform: uppercase;
+  }
+
+  .trust-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .trust-sub {
+    font-size: 11px;
+    color: rgba(247, 245, 238, 0.82);
+    line-height: 1.3;
+  }
+
+  .trust-cta {
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.14);
+    color: #FFF;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Section Header */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1.5px solid var(--ink);
+    margin: 18px 0 11px 0;
+  }
+  .section-head:first-of-type { margin-top: 2px; }
+
+  .sec-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+  }
+
+  .sec-en {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--terracotta);
+  }
+  .sec-en.hanwoo { color: var(--umber); }
+  .sec-en.addon { color: var(--olive); }
+  .sec-en.drinks { color: var(--ink); }
+
+  .sec-local {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .sec-count {
+    font-family: var(--font-num);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Featured Platter Card (Editorial Cutout Collage) */
+  .featured-card {
+    background: var(--card);
+    border: 1px solid rgba(158, 71, 42, 0.30);
+    border-radius: var(--radius-md);
+    padding: 13px;
+    margin-bottom: 11px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    position: relative;
+  }
+  .featured-card.hanwoo-theme {
+    border-color: rgba(106, 79, 56, 0.32);
+  }
+  .featured-card:active { transform: scale(0.99); }
+
+  .feat-top {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .platter-visual {
+    position: relative;
+    width: 102px;
+    height: 92px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #EFE9DC 100%);
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid rgba(207, 197, 180, 0.55);
+  }
+
+  .platter-visual img {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 5px rgba(36,31,27,0.18));
+  }
+  .platter-visual .p-img-1 { width: 64px; top: 5px; left: 4px; transform: rotate(-10deg); }
+  .platter-visual .p-img-2 { width: 62px; top: 8px; right: 2px; transform: rotate(9deg); }
+  .platter-visual .p-img-3 { width: 64px; bottom: 2px; left: 19px; transform: rotate(-3deg); }
+
+  .feat-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+
+  .idx-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.2px solid var(--ink);
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .idx-dot.pork-fill {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+    color: #FFF;
+  }
+  .idx-dot.hanwoo-fill {
+    background: var(--umber);
+    border-color: var(--umber);
+    color: #FFF;
+  }
+
+  .pill-tag {
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 6.5px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .pill-best { background: var(--terracotta); color: #FFF; }
+  .pill-premium { background: var(--umber); color: #FFF; }
+  .pill-house { background: var(--olive-bg); color: var(--olive); border: 1px solid rgba(56,85,58,0.35); }
+  .pill-opt { background: var(--paper-deep); color: var(--ink-soft); }
+
+  .item-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .item-subname {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .item-desc {
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    line-height: 1.38;
+    margin-top: 5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-bottom {
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .price-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .price-val {
+    font-family: var(--font-num);
+    font-size: 17.5px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .weight-val {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  /* Standard Menu Row Card */
+  .menu-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 11px 12px;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .menu-card:active { transform: scale(0.99); }
+  .menu-card.in-cart { border-color: var(--terracotta); }
+
+  .thumb-pedestal {
+    width: 78px;
+    height: 78px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 55%, #FFFFFF 0%, #EFE9DC 100%);
+    border: 1px solid rgba(207, 197, 180, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .thumb-pedestal img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgba(36, 31, 27, 0.16));
+  }
+
+  .thumb-pedestal svg {
+    filter: drop-shadow(0 2px 3px rgba(36, 31, 27, 0.08));
+  }
+
+  .card-mid {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-mid .item-title { font-size: 14.8px; }
+  .card-mid .item-desc { margin-top: 3px; font-size: 11.2px; }
+
+  .card-mid-bottom {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* Inline Add Button & Stepper */
+  .add-btn {
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1.2px solid var(--ink);
+    background: var(--ink);
+    color: #FAF7F1;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .add-btn.terracotta {
+    background: var(--terracotta);
+    border-color: var(--terracotta);
+  }
+
+  .stepper {
+    display: inline-flex;
+    align-items: center;
+    background: var(--paper);
+    border: 1.2px solid var(--terracotta);
+    border-radius: 999px;
+    height: 30px;
+    padding: 0 3px;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .step-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--terracotta);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .step-btn:active { background: var(--terracotta-soft); }
+
+  .step-qty {
+    min-width: 18px;
+    text-align: center;
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Store Notice Footer inside scroll */
+  .scroll-footer {
+    margin-top: 20px;
+    padding: 12px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--card-border);
+    background: rgba(250, 247, 241, 0.65);
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .scroll-footer strong { color: var(--ink-soft); }
+
+  /* Empty Search State */
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    color: var(--ink-muted);
+  }
+  .empty-state p { font-size: 13px; margin-top: 8px; }
+
+  /* Floating Cart Bar */
+  .cart-float-wrap {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 16px;
+    z-index: 30;
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+    transform: translateY(110px);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .cart-float-wrap.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .cart-float {
+    width: 100%;
+    border: none;
+    background: var(--ink);
+    color: #FAF7F1;
+    border-radius: 18px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 28px rgba(36, 31, 27, 0.28);
+    cursor: pointer;
+  }
+
+  .cart-float-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cart-badge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--terracotta);
+    color: #FFF;
+    font-family: var(--font-num);
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-float-label {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .cart-float-total {
+    font-family: var(--font-num);
+    font-size: 16px;
+    font-weight: 700;
+    color: #F4D8BE;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Bottom Sheet Backdrop & Sheet */
+  .sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(24, 20, 17, 0.48);
+    backdrop-filter: blur(2px);
+    z-index: 40;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 86%;
+    background: var(--paper);
+    border-radius: 26px 26px 0 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(104%);
+    transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.25, 1);
+    box-shadow: 0 -10px 36px rgba(24, 20, 17, 0.22);
+    overflow: hidden;
+  }
+  .sheet.open { transform: translateY(0); }
+
+  .sheet-handle {
+    width: 40px;
+    height: 4px;
+    border-radius: 999px;
+    background: #C9BFB0;
+    margin: 10px auto 6px auto;
+    flex-shrink: 0;
+  }
+
+  .sheet-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .sheet-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 20px 20px 20px;
+    scrollbar-width: none;
+  }
+  .sheet-scroll::-webkit-scrollbar { display: none; }
+
+  /* Detail Sheet Visuals */
+  .detail-hero {
+    height: 186px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 50% 52%, #FFFFFF 0%, #ECE5D7 100%);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 4px 0 14px 0;
+    overflow: hidden;
+  }
+
+  .detail-hero img.single-hero {
+    max-width: 178px;
+    max-height: 162px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    filter: drop-shadow(0 10px 14px rgba(36, 31, 27, 0.16));
+  }
+
+  .detail-hero .collage-wrap {
+    position: relative;
+    width: 240px;
+    height: 160px;
+    margin-top: 12px;
+  }
+  .detail-hero .collage-wrap img {
+    position: absolute;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 12px rgba(36, 31, 27, 0.20));
+  }
+  .detail-hero .collage-wrap .c1 { width: 122px; top: 8px; left: 6px; transform: rotate(-9deg); }
+  .detail-hero .collage-wrap .c2 { width: 120px; top: 10px; right: 4px; transform: rotate(8deg); }
+  .detail-hero .collage-wrap .c3 { width: 124px; bottom: 2px; left: 56px; transform: rotate(-2deg); }
+
+  .detail-trust-chip {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 3;
+    background: rgba(56, 85, 58, 0.94);
+    color: #F7F5EE;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+  }
+
+  .detail-weight-chip {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: rgba(36, 31, 27, 0.82);
+    color: #FAF7F1;
+    font-family: var(--font-num);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .detail-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .detail-title {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .detail-price {
+    font-family: var(--font-num);
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--terracotta);
+    flex-shrink: 0;
+  }
+
+  .detail-multilang {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .detail-story {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .tip-box {
+    margin-top: 12px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .tip-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--terracotta);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .tip-text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* Platter Cut Breakdown (ui05 inspired) */
+  .breakdown-box {
+    margin-top: 14px;
+  }
+  .breakdown-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+  }
+  .cut-mini {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 7px 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cut-mini img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+  .cut-mini-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .cut-mini-sub {
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 1px;
+  }
+
+  /* Option Selector (ui06 inspired) */
+  .option-section {
+    margin-top: 14px;
+  }
+  .option-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .option-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .option-req {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--terracotta);
+    background: var(--terracotta-soft);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .option-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .opt-pill {
+    flex: 1;
+    min-width: 110px;
+    border: 1.5px solid var(--card-border);
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .opt-pill.selected {
+    border-color: var(--terracotta);
+    background: var(--terracotta-soft);
+    color: var(--terracotta);
+  }
+
+  /* Sheet Footer Action Bar */
+  .sheet-footer {
+    padding: 12px 20px 20px 20px;
+    background: var(--card);
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .sheet-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--card-border);
+    background: var(--paper);
+    border-radius: 14px;
+    height: 46px;
+    padding: 0 5px;
+    gap: 4px;
+  }
+  .sheet-stepper button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 10px;
+  }
+  .sheet-stepper span {
+    min-width: 24px;
+    text-align: center;
+    font-family: var(--font-num);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .primary-cta {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 14px;
+    background: var(--terracotta);
+    color: #FAF7F1;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .primary-cta:active { opacity: 0.92; }
+
+  /* Cart / Receipt Sheet */
+  .receipt-header {
+    padding: 2px 20px 12px 20px;
+    border-bottom: 1.5px solid var(--ink);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .receipt-title {
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .receipt-table {
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--terracotta);
+    padding-right: 34px;
+  }
+
+  .cart-item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--card-border);
+  }
+  .cart-item-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .cart-item-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .cart-item-opt {
+    font-size: 11px;
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .cart-item-price {
+    font-family: var(--font-num);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-top: 3px;
+  }
+
+  /* Quick Request Chips */
+  .req-box {
+    margin-top: 14px;
+  }
+  .req-label {
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+  .req-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .req-tag {
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .req-tag.active {
+    background: var(--olive-bg);
+    border-color: var(--olive);
+    color: var(--olive);
+  }
+
+  .upsell-strip {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+  }
+  .upsell-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    margin-top: 7px;
+    scrollbar-width: none;
+  }
+  .upsell-card {
+    flex-shrink: 0;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .upsell-name { font-size: 11.5px; font-weight: 700; }
+  .upsell-price { font-family: var(--font-num); font-size: 11px; color: var(--ink-muted); }
+  .upsell-plus {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--ink); color: #FFF; font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .summary-box {
+    margin-top: 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .sum-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .sum-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 8px;
+    border-top: 1px solid var(--card-border);
+    font-size: 14px;
+    font-weight: 800;
+  }
+  .sum-total-val {
+    font-family: var(--font-num);
+    font-size: 20px;
+    color: var(--terracotta);
+  }
+
+  /* Order Confirmation Screen */
+  .confirm-view {
+    padding: 24px 20px 22px 20px;
+    text-align: center;
+  }
+  .confirm-check {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--olive);
+    color: #FFF;
+    margin: 4px auto 14px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .confirm-code {
+    display: inline-block;
+    font-family: var(--font-num);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--olive);
+    background: var(--olive-bg);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .confirm-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 5px;
+  }
+  .confirm-sub {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin-bottom: 16px;
+  }
+  .confirm-receipt {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 16px;
+  }
+  .cr-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--card-border);
+  }
+  .cr-row:last-of-type { border-bottom: none; }
+
+  /* Toast Notification */
+  .toast {
+    position: absolute;
+    left: 50%;
+    top: 112px;
+    transform: translate(-50%, -14px);
+    background: rgba(36, 31, 27, 0.92);
+    color: #FAF7F1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone-shell" id="appShell">
+    <!-- Status Bar -->
+    <div class="ios-status">
+      <span>18:30</span>
+      <div class="ios-notch"></div>
+      <div class="status-icons">
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+          <rect x="0.5" y="7" width="2.5" height="4" rx="0.8" fill="#241F1B"/>
+          <rect x="4.5" y="5" width="2.5" height="6" rx="0.8" fill="#241F1B"/>
+          <rect x="8.5" y="2.8" width="2.5" height="8.2" rx="0.8" fill="#241F1B"/>
+          <rect x="12.5" y="0.5" width="2.5" height="10.5" rx="0.8" fill="#241F1B"/>
+        </svg>
+        <svg width="22" height="11" viewBox="0 0 22 11" fill="none">
+          <rect x="0.6" y="0.8" width="18.2" height="9.4" rx="2.4" stroke="#241F1B" stroke-width="1.2"/>
+          <rect x="2.4" y="2.6" width="14.5" height="5.8" rx="1.2" fill="#241F1B"/>
+          <rect x="19.8" y="3.5" width="1.6" height="4" rx="0.7" fill="#241F1B"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-mini">
+          <svg width="26" height="18" viewBox="0 0 44 24" fill="none">
+            <path d="M12 11C12 6.8 16.5 4 22 4C27.5 4 32 6.8 32 11C32 15.8 27.8 20 22 20C16.2 20 12 15.8 12 11Z" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.8"/>
+            <path d="M14 7.5L10.5 3.8C9.8 5.8 10.3 8.2 12.2 9.4" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M30 7.5L33.5 3.8C34.2 5.8 33.7 8.2 31.8 9.4" fill="#EFE4D6" stroke="#241F1B" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="18.3" cy="10.8" r="1.4" fill="#241F1B"/>
+            <circle cx="25.7" cy="10.8" r="1.4" fill="#241F1B"/>
+            <ellipse cx="22" cy="14.6" rx="4.2" ry="2.6" fill="#E8B9A6" stroke="#241F1B" stroke-width="1.5"/>
+          </svg>
+          <span class="brand-mini-en">GATGOL</span>
+          <span class="brand-mini-kr">갓골</span>
+        </div>
+
+        <div class="header-right">
+          <button class="table-chip" id="tableBtn" title="Change table">TABLE 04</button>
+          <button class="history-btn" id="historyBtn" aria-label="Order History">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
+              <path d="M5 3H15V17L12.5 15.5L10 17L7.5 15.5L5 17V3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="7.5" y1="7" x2="12.5" y2="7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <line x1="7.5" y1="10.5" x2="11.5" y2="10.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="history-dot" id="historyDot">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Language Switcher -->
+      <div class="lang-bar" id="langBar">
+        <button class="lang-btn active" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+
+      <!-- Live Search -->
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 20 20" fill="none">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M13.6 13.6L17.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input class="search-input" id="searchInput" type="text" autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="cat-scroll" id="catScroll"></nav>
+
+    <!-- Main Scrollable Menu -->
+    <main class="app-body" id="appBody"></main>
+
+    <!-- Floating Cart CTA -->
+    <div class="cart-float-wrap" id="cartFloatWrap">
+      <button class="cart-float" id="openCartBtn">
+        <div class="cart-float-left">
+          <span class="cart-badge" id="cartCountBadge">0</span>
+          <span class="cart-float-label" id="cartFloatLabel">주문서 보기</span>
+        </div>
+        <div class="cart-float-total">
+          <span id="cartFloatTotal">₩0</span>
+          <span>→</span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Backdrop & Bottom Sheets -->
+    <div class="sheet-backdrop" id="backdrop"></div>
+
+    <!-- Item Detail Sheet -->
+    <section class="sheet" id="detailSheet" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close>✕</button>
+      <div class="sheet-scroll" id="detailBody"></div>
+      <div class="sheet-footer" id="detailFooter"></div>
+    </section>
+
+    <!-- Cart & Order Sheet -->
+    <section class="sheet" id="cartSheet" aria-hidden="true">
+      <div class="sheet-handle"></div>
+      <button class="sheet-close" data-close>✕</button>
+      <div id="cartSheetInner" style="display:flex;flex-direction:column;height:100%;min-height:0;"></div>
+    </section>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+
+<script>
+const UI = {
+  ko: {
+    searchPlaceholder: "메뉴 검색 (삼겹살, 한우, 냉면, 소주...)",
+    cats: [
+      { id: "all", label: "전체" },
+      { id: "best", label: "★ 추천" },
+      { id: "pork", label: "돼지고기" },
+      { id: "hanwoo", label: "한우" },
+      { id: "addon", label: "추가메뉴" },
+      { id: "drinks", label: "주류·음료" },
+    ],
+    trustEyebrow: "HACCP · ANTIBIOTIC-FREE CERTIFIED",
+    trustTitle: "국내산 HACCP · 무항생제 돼지고기 전문",
+    trustSub: "엄선된 국내산 무항생제 인증 돼지고기만 사용합니다.",
+    trustCta: "추천 모듬",
+    secTitles: {
+      pork: { en: "PORK", local: "돼지고기" },
+      hanwoo: { en: "HANWOO", local: "한우" },
+      addon: { en: "ADD-ON", local: "추가메뉴" },
+      drinks: { en: "DRINKS", local: "주류 · 음료" },
+    },
+    add: "담기",
+    cartView: "주문서 보기",
+    orderTitle: "주문서 확인",
+    sendOrder: "주방으로 주문 전송",
+    addToCart: "주문서에 담기",
+    grillingTip: "갓골 맛있게 즐기는 팁",
+    platterBreakdown: "모듬 구성 부위",
+    optionRequired: "필수 선택",
+    optionSelect: "옵션 선택",
+    requestsLabel: "직원 요청사항 (선택)",
+    requestTags: ["앞치마 주세요", "가위·집게 추가", "소금·쌈장 추가", "물·얼음컵"],
+    upsellTitle: "함께 곁들이기 좋은 메뉴",
+    subtotal: "주문 합계",
+    vatNote: "부가세 포함 · 별도 팁 없음",
+    emptySearch: "검색 결과가 없습니다.",
+    emptyCart: "아직 담은 메뉴가 없습니다.",
+    confirmTitle: "주문이 주방으로 전달되었습니다!",
+    confirmSub: "신선한 고기를 정성껏 준비해 테이블로 가져다 드릴게요.",
+    orderMore: "추가 주문하기",
+    historyTitle: "현재 테이블 주문내역",
+    historyEmpty: "아직 전송된 주문이 없습니다.",
+    toastAdded: "주문서에 담았습니다",
+    storeFooter: "<strong>갓골 (GATGOL KOREAN BBQ)</strong> · 서울 중구 다산로 128-14 1층 (신당동)<br/>✓ 국내산 HACCP · 무항생제 인증 돼지고기만 판매합니다. 모든 가격은 VAT 포함입니다.",
+  },
+  en: {
+    searchPlaceholder: "Search menu (Pork belly, Hanwoo, Noodles, Soju...)",
+    cats: [
+      { id: "all", label: "All" },
+      { id: "best", label: "★ Popular" },
+      { id: "pork", label: "Pork" },
+      { id: "hanwoo", label: "Hanwoo" },
+      { id: "addon", label: "Add-On" },
+      { id: "drinks", label: "Drinks" },
+    ],
+    trustEyebrow: "HACCP · ANTIBIOTIC-FREE CERTIFIED",
+    trustTitle: "100% Certified Antibiotic-Free Korean Pork",
+    trustSub: "Carefully selected HACCP-certified domestic pork, charcoal-grilled fresh.",
+    trustCta: "Best Platter",
+    secTitles: {
+      pork: { en: "PORK", local: "Domestic Pork" },
+      hanwoo: { en: "HANWOO", local: "Korean Beef" },
+      addon: { en: "ADD-ON", local: "Side Dishes" },
+      drinks: { en: "DRINKS", local: "Beverages & Corkage" },
+    },
+    add: "Add",
+    cartView: "View Order",
+    orderTitle: "Your Order",
+    sendOrder: "Send Order to Kitchen",
+    addToCart: "Add to Order",
+    grillingTip: "Gatgol Grilling Tip",
+    platterBreakdown: "Included Cuts in Platter",
+    optionRequired: "Required",
+    optionSelect: "Choose Option",
+    requestsLabel: "Table Requests (Optional)",
+    requestTags: ["Aprons please", "Extra tongs/scissors", "Extra salt & ssamjang", "Ice water"],
+    upsellTitle: "Pairs Great With BBQ",
+    subtotal: "Total Amount",
+    vatNote: "All prices include VAT · No tipping required",
+    emptySearch: "No menu items match your search.",
+    emptyCart: "Your order sheet is empty.",
+    confirmTitle: "Order Sent to Kitchen!",
+    confirmSub: "We are preparing your fresh cuts and will bring them to your table shortly.",
+    orderMore: "Order More",
+    historyTitle: "Sent Orders (This Table)",
+    historyEmpty: "No orders sent yet.",
+    toastAdded: "Added to your order",
+    storeFooter: "<strong>GATGOL KOREAN BBQ</strong> · 1F, 128-14 Dasan-ro, Jung-gu, Seoul (Sindang)<br/>✓ We exclusively serve HACCP-certified, antibiotic-free domestic pork. VAT included.",
+  },
+  ja: {
+    searchPlaceholder: "メニュー検索（サムギョプサル、韓牛、冷麺、焼酎...）",
+    cats: [
+      { id: "all", label: "すべて" },
+      { id: "best", label: "★ おすすめ" },
+      { id: "pork", label: "豚肉" },
+      { id: "hanwoo", label: "韓牛" },
+      { id: "addon", label: "追加" },
+      { id: "drinks", label: "ドリンク" },
+    ],
+    trustEyebrow: "HACCP・無抗生剤認証 豚肉専門",
+    trustTitle: "韓国産 HACCP・無抗生剤認証豚肉のみ使用",
+    trustSub: "厳選された安心・安全な国産ブランド豚を炭火でご提供します。",
+    trustCta: "人気盛り",
+    secTitles: {
+      pork: { en: "PORK", local: "韓国産豚肉" },
+      hanwoo: { en: "HANWOO", local: "韓国産韓牛" },
+      addon: { en: "ADD-ON", local: "追加メニュー" },
+      drinks: { en: "DRINKS", local: "ドリンク・持ち込み" },
+    },
+    add: "追加",
+    cartView: "注文を確認",
+    orderTitle: "ご注文内容",
+    sendOrder: "キッチンへ注文を送信",
+    addToCart: "注文リストに追加",
+    grillingTip: "美味しく食べるコツ",
+    platterBreakdown: "盛り合わせ内容",
+    optionRequired: "必須",
+    optionSelect: "タイプを選択",
+    requestsLabel: "スタッフへのリクエスト（任意）",
+    requestTags: ["エプロン", "ハサミ・トング追加", "塩・サムジャン追加", "お水・氷"],
+    upsellTitle: "ご一緒にいかがですか？",
+    subtotal: "合計金額",
+    vatNote: "税込価格・チップ不要",
+    emptySearch: "該当するメニューが見つかりません。",
+    emptyCart: "まだメニューが選択されていません。",
+    confirmTitle: "ご注文を承りました！",
+    confirmSub: "新鮮なお肉をご用意してテーブルへお持ちいたします。",
+    orderMore: "追加注文する",
+    historyTitle: "注文履歴（テーブル）",
+    historyEmpty: "まだ送信された注文はありません。",
+    toastAdded: "注文リストに追加しました",
+    storeFooter: "<strong>갓골 GATGOL KOREAN BBQ</strong> · ソウル市中区茶山路 128-14 1階（新堂洞）<br/>✓ 当店では韓国産HACCP・無抗生剤認証豚肉のみをご提供しております。税込。",
+  },
+  zh: {
+    searchPlaceholder: "搜索菜单（五花肉、韩牛、冷面、烧酒...）",
+    cats: [
+      { id: "all", label: "全部" },
+      { id: "best", label: "★ 招牌推荐" },
+      { id: "pork", label: "猪肉" },
+      { id: "hanwoo", label: "韩牛" },
+      { id: "addon", label: "追加配菜" },
+      { id: "drinks", label: "酒水饮料" },
+    ],
+    trustEyebrow: "HACCP · 无抗生素认证韩国猪肉",
+    trustTitle: "严选韩国本土 HACCP · 无抗生素认证猪肉",
+    trustSub: "本店仅供应通过安全认证的韩国新鲜猪肉，放心享用。",
+    trustCta: "招牌拼盘",
+    secTitles: {
+      pork: { en: "PORK", local: "韩国猪肉" },
+      hanwoo: { en: "HANWOO", local: "韩国韩牛" },
+      addon: { en: "ADD-ON", local: "追加配菜" },
+      drinks: { en: "DRINKS", local: "酒水饮料" },
+    },
+    add: "点选",
+    cartView: "查看订单",
+    orderTitle: "确认订单",
+    sendOrder: "提交订单至厨房",
+    addToCart: "加入订单",
+    grillingTip: "烤肉美味小贴士",
+    platterBreakdown: "拼盘包含部位",
+    optionRequired: "必选",
+    optionSelect: "选择口味",
+    requestsLabel: "桌边服务需求（可选）",
+    requestTags: ["需要围裙", "加剪刀和夹子", "加海盐与包饭酱", "冰水"],
+    upsellTitle: "搭配烤肉更美味",
+    subtotal: "订单合计",
+    vatNote: "已含增值税 · 无需小费",
+    emptySearch: "未找到相关菜品。",
+    emptyCart: "还没有选择任何菜品。",
+    confirmTitle: "订单已发送至厨房！",
+    confirmSub: "我们正在为您新鲜备餐，很快送到您的餐桌。",
+    orderMore: "继续加菜",
+    historyTitle: "已下单记录",
+    historyEmpty: "暂无已提交的订单。",
+    toastAdded: "已加入订单",
+    storeFooter: "<strong>갓골 GATGOL KOREAN BBQ</strong> · 首尔特别市中区茶山路128-14 1层（新堂洞）<br/>✓ 本店仅选用韩国本土HACCP及无抗生素认证猪肉，所有价格均已含税。",
+  },
+};
+
+const MENU = [
+  // PORK (7)
+  {
+    id: "p01",
+    code: "01",
+    category: "pork",
+    featured: true,
+    popular: true,
+    badge: { type: "best", label: "BEST" },
+    price: 69000,
+    weight: "700g",
+    collage: [
+      "assets/cutouts/pork_samgyeopsal.png",
+      "assets/cutouts/pork_moksal.png",
+      "assets/cutouts/pork_hangjeongsal.png",
+    ],
+    name: {
+      ko: "돼지모듬",
+      en: "Assorted Pork Platter",
+      ja: "豚肉盛り合わせ",
+      zh: "烤猪肉拼盘",
+    },
+    shortDesc: {
+      ko: "항정살·목살·삼겹살·가브리살 4가지 핵심 부위를 한 번에 즐기는 대표 시그니처 (2~3인 추천)",
+      en: "Signature 4-cut sampler: Pork Jowl, Shoulder, Belly & Shoulder Loin (great for 2–3 guests).",
+      ja: "豚トロ・肩ロース・豚バラ・ガブリサルの人気4部位を一皿で堪能（2〜3名様おすすめ）。",
+      zh: "一次品尝猪颈背肉、梅花肉、五花肉、猪背肩肉4大招牌部位（推荐2~3人）。",
+    },
+    story: {
+      ko: "갓골에 처음 오셨다면 가장 추천하는 시그니처 모듬입니다. 국내산 HACCP·무항생제 인증 돼지고기의 인기 4개 부위를 넉넉한 700g 구성으로 담아 다양한 식감과 육즙을 한 번에 경험할 수 있습니다.",
+      en: "Our #1 recommendation for first-time guests. A generous 700g platter of four prized cuts of HACCP-certified, antibiotic-free domestic pork so you can taste every texture in one round.",
+      ja: "初来店の方に一番人気の看板盛り合わせ。HACCP・無抗生剤認証の国産豚から厳選した4部位をたっぷり700gでご提供します。",
+      zh: "首次到店首选招牌拼盘！严选通过HACCP及无抗生素认证的韩国本土猪肉4大核心部位，足量700g一次体验多重口感。",
+    },
+    tip: {
+      ko: "기름기가 적은 목살·가브리살부터 굽고, 삼겹살·항정살 순으로 구워드시면 가장 맛있습니다.",
+      en: "Grill leaner Moksal & Gabrisal first, then finish with juicy Samgyeopsal & crispy Hangjeongsal.",
+      ja: "赤身の多いモクサル・ガブリサルから焼き、豚バラ・豚トロの順に楽しむのがおすすめです。",
+      zh: "建议先烤梅花肉和猪背肩肉，再烤油脂丰盈的五花肉与猪颈背肉，风味更有层次。",
+    },
+    cuts: [
+      { img: "assets/cutouts/pork_hangjeongsal.png", ko: "생항정살", en: "Pork Jowl", ja: "豚トロ", zh: "猪颈背肉" },
+      { img: "assets/cutouts/pork_moksal.png", ko: "생목살", en: "Pork Shoulder", ja: "豚肩ロース", zh: "梅花肉" },
+      { img: "assets/cutouts/pork_samgyeopsal.png", ko: "생삼겹살", en: "Pork Belly", ja: "豚バラ", zh: "五花肉" },
+      { img: "assets/cutouts/pork_moksal.png", ko: "생가브리살", en: "Shoulder Loin", ja: "ガブリサル", zh: "猪背肩肉" },
+    ],
+  },
+  {
+    id: "p02",
+    code: "02",
+    category: "pork",
+    popular: true,
+    price: 17000,
+    weight: "150g",
+    img: "assets/cutouts/pork_samgyeopsal.png",
+    name: {
+      ko: "생삼겹살",
+      en: "Samgyeopsal (Pork Belly)",
+      ja: "サムギョプサル（豚バラ）",
+      zh: "五花肉",
+    },
+    shortDesc: {
+      ko: "살코기와 고소한 지방의 황금 비율, 겉바속촉 두툼한 국내산 생삼겹",
+      en: "Thick-cut fresh pork belly with crisp golden edges and rich, juicy marbling.",
+      ja: "赤身と脂身の黄金バランス。外はカリッと中はジューシーな厚切り生豚バラ。",
+      zh: "肥瘦黄金比例厚切鲜五花肉，外焦里嫩、肉汁丰盈。",
+    },
+    story: {
+      ko: "얼리지 않은 국내산 무항생제 생삼겹살을 두툼하게 썰어내어, 숯불 위에서 구웠을 때 육즙이 가득 살아나는 갓골의 스테디셀러입니다.",
+      en: "Never-frozen, antibiotic-free domestic pork belly sliced thick to lock in savory juices over hot charcoal.",
+      ja: "冷凍せず鮮度を保った無抗生剤国産生豚バラを厚切りに。噛むほどに旨味あふれる定番人気です。",
+      zh: "选用未经冷冻的韩国无抗生素鲜五花肉厚切上桌，炭火炙烤后油脂焦香四溢。",
+    },
+    tip: {
+      ko: "노릇하게 구운 뒤 굵은 소금에 살짝 찍어 첫 점을 드셔보세요.",
+      en: "Grill until golden brown on both sides and try your first bite with just a pinch of sea salt.",
+      ja: "きつね色にこんがり焼き、まずは粗塩を少しつけてお召し上がりください。",
+      zh: "烤至两面金黄微脆，第一口蘸少许海盐最能品出原香。",
+    },
+  },
+  {
+    id: "p03",
+    code: "03",
+    category: "pork",
+    price: 17000,
+    weight: "150g",
+    img: "assets/cutouts/pork_moksal.png",
+    name: {
+      ko: "생목살",
+      en: "Moksal (Pork Shoulder)",
+      ja: "モクサル（豚肩ロース）",
+      zh: "梅花肉（猪肩肉）",
+    },
+    shortDesc: {
+      ko: "담백하고 탄탄한 육질 속에 촘촘한 마블링이 살아있는 스테이크 식감",
+      en: "Steak-like thick pork shoulder — tender, lean, and packed with clean meaty flavor.",
+      ja: "きめ細かな肉質でステーキのような食べ応え。さっぱりとした旨味の豚肩ロース。",
+      zh: "肉质紧实柔嫩、纹理细腻，拥有如牛排般饱口弹嫩的口感。",
+    },
+    story: {
+      ko: "기름기 부담이 적어 깔끔하게 즐기기 좋은 국내산 생목살입니다. 씹을수록 고소한 육향이 진하게 퍼집니다.",
+      en: "A cleaner, less fatty cut prized for its hearty bite and deep savory flavor when seared on all sides.",
+      ja: "脂っこさが少なく食べやすい国産生肩ロース。表面を香ばしく焼くことで肉汁を閉じ込めます。",
+      zh: "油脂适中不腻口，表面锁汁炙烤后满口鲜香，深受喜爱清爽口感的食客欢迎。",
+    },
+    tip: {
+      ko: "너무 바짝 익히지 않고 육즙이 맺힐 때 잘라 드시면 가장 부드럽습니다.",
+      en: "Avoid overcooking—slice as soon as the surface is seared to keep the center tender.",
+      ja: "焼きすぎず、表面に香ばしい焼き色がついたタイミングで切るのがベストです。",
+      zh: "切忌烤得过久，表面焦香锁汁后剪开即可享用最嫩口感。",
+    },
+  },
+  {
+    id: "p04",
+    code: "04",
+    category: "pork",
+    popular: true,
+    price: 21000,
+    weight: "150g",
+    img: "assets/cutouts/pork_hangjeongsal.png",
+    name: {
+      ko: "생항정살",
+      en: "Hangjeongsal (Pork Jowl)",
+      ja: "ハンジョンサル（豚トロ）",
+      zh: "猪颈背肉（松阪肉）",
+    },
+    shortDesc: {
+      ko: "천겹살이라 불리는 톡톡 터지는 아삭·쫄깃한 식감의 프리미엄 특수부위",
+      en: "Prized pork jowl with fine snow-like marbling and signature crisp, bouncy chew.",
+      ja: "繊細な霜降りとサクッとした独特の歯ごたえがクセになる希少部位。",
+      zh: "细密雪花纹路与脆嫩弹牙口感兼具的高人气松阪猪颈肉。",
+    },
+    story: {
+      ko: "돼지 한 마리에서 소량만 나오는 특수부위로, 결 사이사이 퍼진 고운 마블링 덕분에 씹는 순간 고소함과 쫄깃함이 동시에 터집니다.",
+      en: "A rare delicacy cut from the neck/jowl, famous for its delicate crunch and melt-in-your-mouth richness.",
+      ja: "一頭からわずかしか取れない希少部位。細かなサシが織りなすサクサク感とコクが格別です。",
+      zh: "每头猪仅产出少量的珍贵部位，炙烤后微脆弹牙、油香十足。",
+    },
+    tip: {
+      ko: "겉면이 살짝 노릇해질 정도로 바삭하게 구워드시면 아삭한 식감이 배가됩니다.",
+      en: "Sear until lightly crisp on the edges to bring out its signature snappy texture.",
+      ja: "表面を少しカリッと焼き上げると、独特のサクサク食感が引き立ちます。",
+      zh: "将边缘烤至微微酥脆，更能凸显松阪肉标志性的脆弹口感。",
+    },
+  },
+  {
+    id: "p05",
+    code: "05",
+    category: "pork",
+    price: 19000,
+    weight: "150g",
+    img: "assets/cutouts/pork_moksal.png",
+    name: {
+      ko: "생가브리살",
+      en: "Gabrisal (Pork Shoulder Loin)",
+      ja: "ガブリサル（希少部位）",
+      zh: "猪背肩肉（稀有部位）",
+    },
+    shortDesc: {
+      ko: "등심과 목살 사이의 희소 부위, 부드러움과 쫄깃함이 공존하는 별미",
+      en: "Rare collar-loin cut combining melt-tender juiciness with a subtle snappy bite.",
+      ja: "ロースと肩ロースの間の希少部位。柔らかさと程よい弾力を併せ持つ逸品。",
+      zh: "位于里脊与梅花肉之间的稀有部位，兼具柔嫩多汁与细腻嚼劲。",
+    },
+    story: {
+      ko: "돼지 한 마리당 200~300g 남짓만 나오는 귀한 특수부위입니다. 부드러우면서도 탄력 있는 식감으로 고기 애호가들이 가장 먼저 찾는 메뉴입니다.",
+      en: "Only ~250g per pig—loved by Korean BBQ insiders for its velvety tenderness and rich pork aroma.",
+      ja: "一頭からわずかしか取れない通好みの部位。しっとり柔らかく、噛むたびに豊かな旨味が広がります。",
+      zh: "每头猪仅出产约250克的珍稀部位，肉质细嫩弹润，是老饕必点。",
+    },
+    tip: {
+      ko: "중불에서 앞뒤로 짧게 구워 육즙을 가둬 드세요.",
+      en: "Sear briefly over medium heat to keep it succulent and juicy.",
+      ja: "中火でサッと両面を焼き、肉汁を閉じ込めてお召し上がりください。",
+      zh: "中火快烤锁住肉汁，口感最为柔滑鲜甜。",
+    },
+  },
+  {
+    id: "p06",
+    code: "06",
+    category: "pork",
+    popular: true,
+    badge: { type: "house", label: "수제 · HOUSE" },
+    price: 18000,
+    weight: "250g",
+    img: "assets/cutouts/pork_yangnyeom_galbi.png",
+    name: {
+      ko: "수제 양념갈비",
+      en: "House-Marinated Pork Ribs",
+      ja: "手作り味付け豚カルビ",
+      zh: "手工秘制调味猪排",
+    },
+    shortDesc: {
+      ko: "갓골 비법 과일 간장 양념에 숙성해 달콤짭짤하고 부드러운 수제 갈비",
+      en: "Tender pork ribs hand-marinated in Gatgol's sweet-savory fruit & soy sauce glaze.",
+      ja: "特製フルーツ醤油ダレにじっくり漬け込んだ、甘辛で柔らかな手作りカルビ。",
+      zh: "采用本店手工秘制果味酱油腌制入味，甜咸适口、鲜嫩多汁。",
+    },
+    story: {
+      ko: "직접 만든 특제 간장 베이스에 과일의 자연스러운 단맛을 더해 저온 숙성한 갓골의 수제 양념갈비입니다. 넉넉한 250g으로 남녀노소 누구나 좋아합니다.",
+      en: "Slow-marinated in our house soy-fruit marinade for natural sweetness and deep smoky caramelization. Generous 250g portion.",
+      ja: "果実の自然な甘みを活かした自家製ダレで低温熟成。250gの満足ボリュームで世代を問わず人気です。",
+      zh: "以天然果香调和的手工酱汁低温腌制，250g实惠分量，炭烤后焦香扑鼻。",
+    },
+    tip: {
+      ko: "양념이 타지 않도록 자주 뒤집어 가며 구우면 은은한 불향이 살아납니다.",
+      en: "Flip frequently over medium charcoal heat to achieve a glossy caramel sear without scorching.",
+      ja: "焦げやすいのでこまめに返しながら焼くと、香ばしくジューシーに仕上がります。",
+      zh: "烤制时勤翻面避免糊底，微焦焦糖香与肉香融合最佳。",
+    },
+  },
+  {
+    id: "p07",
+    code: "07",
+    category: "pork",
+    badge: { type: "house", label: "수제 · HOUSE" },
+    price: 18000,
+    weight: "200g",
+    img: "assets/cutouts/pork_yangnyeom_galbi.png",
+    name: {
+      ko: "수제 양념꼬리살",
+      en: "House-Marinated Pork Tail Meat",
+      ja: "手作り味付け豚テール肉",
+      zh: "手工秘制调味猪尾肉",
+    },
+    shortDesc: {
+      ko: "쫀득한 콜라겐과 특제 양념이 어우러진 술안주 최강 별미 메뉴",
+      en: "Rich, collagen-bouncy pork tail cut glazed in house marinade—ultimate soju pairing.",
+      ja: "ぷりっとしたコラーゲン食感と特製ダレが絶品。お酒にぴったりの名物メニュー。",
+      zh: "富含胶原蛋白、软糯Q弹的秘制腌渍猪尾肉，绝佳下酒美味。",
+    },
+    story: {
+      ko: "쫀득쫀득한 식감이 매력적인 꼬리살을 갓골만의 수제 양념에 재워 감칠맛을 끌어올린 별미 구이입니다.",
+      en: "A beloved Korean BBQ specialty—gelatinous, chewy, and intensely flavorful once caramelized on the grill.",
+      ja: "もちもちとした弾力が特徴のテール肉を特製ダレで仕上げた、リピーター多数の通な一皿です。",
+      zh: "口感糯弹不柴，搭配本店秘制酱汁炭烤后香味浓郁，配烧酒一绝。",
+    },
+    tip: {
+      ko: "노릇노릇 구워 소주나 맥주와 함께 즐기면 최고의 궁합을 자랑합니다.",
+      en: "Grill until richly glazed and pair with chilled Soju or Beer.",
+      ja: "香ばしく焼き上げて、キンキンに冷えた焼酎やビールとぜひどうぞ。",
+      zh: "烤至表面微焦起香，搭配冰镇烧酒或啤酒风味绝佳。",
+    },
+  },
+
+  // HANWOO (4)
+  {
+    id: "h01",
+    code: "01",
+    category: "hanwoo",
+    featured: true,
+    popular: true,
+    badge: { type: "premium", label: "PREMIUM" },
+    price: 119000,
+    weight: "450g",
+    collage: [
+      "assets/cutouts/hanwoo_deungsim.png",
+      "assets/cutouts/hanwoo_chaekkeut.png",
+      "assets/cutouts/hanwoo_galbisal.png",
+    ],
+    name: {
+      ko: "한우모듬",
+      en: "Assorted Hanwoo Platter",
+      ja: "韓牛盛り合わせ",
+      zh: "韩牛拼盘",
+    },
+    shortDesc: {
+      ko: "국내산 한우 등심·채끝·갈비살 3대 프리미엄 부위를 한 번에 (450g)",
+      en: "Premium Korean Hanwoo trio: Ribeye, Striploin & Rib Finger (450g).",
+      ja: "国産韓牛のリブロース・サーロイン・中落ちカルビ3部位を贅沢に（450g）。",
+      zh: "精选韩国本土韩牛肉眼、西冷、肋条肉三大顶级部位拼盘（450g）。",
+    },
+    story: {
+      ko: "섬세한 마블링과 깊은 육향의 국내산 한우 인기 3부위(등심·채끝·갈비살)를 450g으로 구성한 프리미엄 모듬입니다.",
+      en: "Experience Korea's finest marbled beef in one curated 450g tasting platter featuring Ribeye, Striploin, and Rib Finger.",
+      ja: "きめ細かな霜降りと芳醇な香りの国産韓牛3大部位（リブロース・サーロイン・中落ちカルビ）を味わえる贅沢セット。",
+      zh: "汇集雪花大理石纹路与醇厚肉香的韩国顶级韩牛三大部位，450g诚意奉上。",
+    },
+    tip: {
+      ko: "센 불에 겉면만 빠르게 시어링해 미디엄 레어로 드실 때 한우 본연의 풍미가 극대화됩니다.",
+      en: "Sear quickly over high heat to medium-rare for melt-in-the-mouth Hanwoo sweetness.",
+      ja: "強火で表面をサッと焼き、ミディアムレアでお召し上がりいただくのがおすすめです。",
+      zh: "大火快速锁汁至五分熟（Medium-Rare），入口即化、奶香浓郁。",
+    },
+    cuts: [
+      { img: "assets/cutouts/hanwoo_deungsim.png", ko: "등심", en: "Ribeye", ja: "リブロース", zh: "肉眼" },
+      { img: "assets/cutouts/hanwoo_chaekkeut.png", ko: "채끝", en: "Striploin", ja: "サーロイン", zh: "西冷" },
+      { img: "assets/cutouts/hanwoo_galbisal.png", ko: "갈비살", en: "Rib Finger", ja: "中落ちカルビ", zh: "肋条肉" },
+    ],
+  },
+  {
+    id: "h02",
+    code: "02",
+    category: "hanwoo",
+    price: 43000,
+    weight: "150g",
+    img: "assets/cutouts/hanwoo_deungsim.png",
+    name: {
+      ko: "등심",
+      en: "Hanwoo Ribeye (Deungsim)",
+      ja: "韓牛リブロース（トゥンシム）",
+      zh: "韩牛肉眼",
+    },
+    shortDesc: {
+      ko: "풍부한 마블링과 진한 버터향 육즙이 입안 가득 녹아내리는 대표 부위",
+      en: "Richly marbled Hanwoo ribeye bursting with buttery, savory beef juices.",
+      ja: "豊かな霜降りと芳醇な肉汁が口いっぱいに広がる韓牛の王道部位。",
+      zh: "雪花纹路丰盈、炙烤后满口奶油肉香的经典韩牛肉眼。",
+    },
+    story: {
+      ko: "한우 구이의 정석이라 불리는 등심입니다. 고르게 퍼진 마블링 덕분에 숯불에 살짝만 구워도 부드럽게 녹아내립니다.",
+      en: "The quintessential Korean beef cut, celebrated for its rich marbling and deep umami finish.",
+      ja: "韓牛焼肉の王様・リブロース。きめ細かな脂の甘みと柔らかな口溶けをお楽しみください。",
+      zh: "韩牛烤肉经典之选，大理石纹分布均匀，微烤即散发迷人脂香。",
+    },
+    tip: {
+      ko: "소금이나 와사비만 살짝 얹어 한우 본연의 고소함을 즐겨보세요.",
+      en: "Enjoy simply with flaky salt or a dab of fresh wasabi.",
+      ja: "塩やわさびを少し添えるだけで、お肉本来の甘みが際立ちます。",
+      zh: "只需搭配少许海盐或山葵即可感受韩牛本味。",
+    },
+  },
+  {
+    id: "h03",
+    code: "03",
+    category: "hanwoo",
+    price: 43000,
+    weight: "150g",
+    img: "assets/cutouts/hanwoo_chaekkeut.png",
+    name: {
+      ko: "채끝",
+      en: "Hanwoo Striploin (Chaekkeut)",
+      ja: "韓牛サーロイン（チェクッ）",
+      zh: "韩牛西冷（外脊）",
+    },
+    shortDesc: {
+      ko: "결이 곱고 담백한 육향과 부드러운 식감의 밸런스가 뛰어난 부위",
+      en: "Fine-grained Hanwoo striploin with refined beef aroma and clean tenderness.",
+      ja: "きめ細かな赤身と上品な脂のバランスが絶妙な韓牛サーロイン。",
+      zh: "肉质细嫩紧实、油花清爽均衡的优质韩牛西冷。",
+    },
+    story: {
+      ko: "등심보다 기름기가 정돈되어 있어 깔끔하면서도 고급스러운 스테이크 풍미를 느끼실 수 있는 부위입니다.",
+      en: "Slightly leaner than ribeye with a refined steak-like texture and lingering clean beef flavor.",
+      ja: "リブロースよりさっぱりしつつ、上質な旨味と柔らかさを兼ね備えた部位です。",
+      zh: "相较肉眼更为清爽细腻，拥有高级牛排般的柔嫩口感与干净肉香。",
+    },
+    tip: {
+      ko: "앞뒤로 15초 내외 짧게 구워 레어~미디엄 레어로 추천드립니다.",
+      en: "Quick 15-second sear per side for optimal tenderness.",
+      ja: "両面をさっと焼くレア〜ミディアムレアがおすすめです。",
+      zh: "每面快烤约15秒至五分熟，肉汁最为饱满。",
+    },
+  },
+  {
+    id: "h04",
+    code: "04",
+    category: "hanwoo",
+    price: 43000,
+    weight: "150g",
+    img: "assets/cutouts/hanwoo_galbisal.png",
+    name: {
+      ko: "갈비살",
+      en: "Hanwoo Rib Finger (Galbisal)",
+      ja: "韓牛中落ちカルビ（カルビサル）",
+      zh: "韩牛肋条肉",
+    },
+    shortDesc: {
+      ko: "갈비뼈 사이의 쫄깃한 식감과 고소한 육즙이 폭발하는 감칠맛 부위",
+      en: "Juicy, deeply flavorful rib finger with a satisfying tender chew.",
+      ja: "骨周りの濃厚な旨味と心地よい噛み応えがたまらない中落ちカルビ。",
+      zh: "紧贴肋骨的浓郁风味部位，多汁弹嫩、越嚼越香。",
+    },
+    story: {
+      ko: "갈비뼈 사이에서 발라낸 부위로 육향이 진하고 씹을수록 고소한 감칠맛이 우러나 인기가 높습니다.",
+      en: "Cut from between the ribs, delivering the boldest beef flavor and juicy chew on the grill.",
+      ja: "骨と骨の間の旨味が凝縮された部位。噛むたびにジュワッと肉汁があふれます。",
+      zh: "取自牛肋骨间隙的精华部位，肉香最为浓郁，炭烤后肉汁丰沛。",
+    },
+    tip: {
+      ko: "사면을 골고루 굴려가며 구워드시면 고소한 풍미가 살아납니다.",
+      en: "Roll across all sides on the grill for an even, aromatic sear.",
+      ja: "全面を転がすように焼き上げると、香ばしさが引き立ちます。",
+      zh: "四面均匀翻烤至微焦，风味格外浓郁。",
+    },
+  },
+
+  // ADD-ON (2)
+  {
+    id: "a01",
+    code: "A1",
+    category: "addon",
+    price: 8000,
+    weight: { ko: "1인분", en: "1 Serving", ja: "1人前", zh: "1份" },
+    img: "assets/cutouts/side_kkeopdegi.png",
+    name: {
+      ko: "껍데기",
+      en: "Grilled Pork Skin",
+      ja: "豚の皮焼き",
+      zh: "烤猪皮",
+    },
+    shortDesc: {
+      ko: "노릇하게 구워 콩가루에 콕 찍어 먹는 쫀득·고소한 콜라겐 별미",
+      en: "Crispy-chewy marinated pork skin served with roasted soybean powder dip.",
+      ja: "香ばしく焼いてきな粉につけて食べる、もちもちコラーゲン名物。",
+      zh: "炭烤至外脆内糯，蘸上香醇黄豆粉的胶原蛋白人气小食。",
+    },
+    story: {
+      ko: "비법 양념에 숙성해 잡내 없이 고소하고 쫀득한 돼지 껍데기입니다. 고기를 드신 뒤 마무리 안주로 완벽합니다.",
+      en: "Marinated and scored for even crisping—chewy inside, smoky outside, and irresistible with kinako soybean powder.",
+      ja: "特製ダレに漬け込んだ臭みのないぷりぷり豚皮。焼肉の合間やお酒のお供に最適です。",
+      zh: "经秘制酱汁腌制去腥，炭烤后外微酥、内软糯，是烤肉局必点的收尾美味。",
+    },
+    tip: {
+      ko: "약불에서 천천히 눌러 구워 고소한 콩가루에 찍어 드세요.",
+      en: "Grill gently over low heat and dip generously in roasted soybean powder.",
+      ja: "弱火でじっくり押し焼きにし、きな粉をたっぷりつけてどうぞ。",
+      zh: "小火慢烤压平至微脆，蘸黄豆粉食用风味最佳。",
+    },
+  },
+  {
+    id: "a02",
+    code: "A2",
+    category: "addon",
+    popular: true,
+    badge: { type: "opt", label: "물 / 비빔" },
+    price: 5000,
+    weight: { ko: "후식", en: "Post-BBQ", ja: "〆サイズ", zh: "餐后份" },
+    img: "assets/cutouts/side_naengmyeon.png",
+    options: [
+      { id: "mul", ko: "물냉면 (시원한 육수)", en: "Mul-naengmyeon (Chilled Broth)", ja: "水冷麺（さっぱりスープ）", zh: "水冷面（冰爽清汤）" },
+      { id: "bibim", ko: "비빔냉면 (매콤달콤 양념)", en: "Bibim-naengmyeon (Spicy Sauce)", ja: "ビビン冷麺（旨辛ダレ）", zh: "拌冷面（酸甜微辣）" },
+    ],
+    name: {
+      ko: "후식냉면",
+      en: "Cold Noodles (Mul / Bibim)",
+      ja: "〆の冷麺（水／ビビン）",
+      zh: "餐后冷面（水／拌）",
+    },
+    shortDesc: {
+      ko: "고기의 기름기를 깔끔하게 잡아주는 살얼음 물냉면 · 매콤 비빔냉면",
+      en: "Refreshing buckwheat noodles to finish your BBQ — icy broth or spicy-sweet sauce.",
+      ja: "焼肉の〆にぴったり。シャリシャリ氷の水冷麺、または旨辛ビビン冷麺。",
+      zh: "烤肉解腻绝配！冰爽清汤水冷面或酸甜微辣拌冷面二选一。",
+    },
+    story: {
+      ko: "구이 식사 후 깔끔한 마무리를 위해 부담 없는 양과 가격(5,000원)으로 준비한 후식 냉면입니다. 잘 구운 고기 한 점을 면에 싸서 함께 드셔보세요!",
+      en: "A perfectly portioned post-BBQ palate cleanser. Pro tip: wrap a piece of hot grilled pork belly in chilled noodles!",
+      ja: "焼肉の〆にちょうど良いサイズ。焼きたてのお肉を冷麺に巻いて食べるのが韓国流です！",
+      zh: "专为烤肉收尾打造的贴心分量，用冰爽冷面卷上一块热腾腾的烤五花肉口感惊艳！",
+    },
+    tip: {
+      ko: "양념갈비나 삼겹살 한 점을 냉면과 함께 싸 드시면 환상의 조합입니다.",
+      en: "Wrap a slice of grilled pork ribs with cold noodles for the ultimate Korean BBQ bite.",
+      ja: "味付けカルビやサムギョプサルを麺と一緒に頬張るのが最高です。",
+      zh: "推荐夹起一块烤肉与冷面同食，冰火交融超满足。",
+    },
+  },
+
+  // DRINKS (4)
+  {
+    id: "d01",
+    code: "D1",
+    category: "drinks",
+    price: 5000,
+    weight: "360ml",
+    icon: "soju",
+    name: { ko: "소주", en: "Soju", ja: "韓国焼酎（ソジュ）", zh: "韩国烧酒" },
+    shortDesc: {
+      ko: "고깃집의 영원한 단짝, 시원하게 칠링된 한국 대표 소주",
+      en: "Crisp, chilled classic Korean soju — the essential BBQ companion.",
+      ja: "焼肉の定番、キリッと冷えた韓国焼酎。",
+      zh: "冰爽清冽的韩国经典烧酒，烤肉绝配。",
+    },
+    story: {
+      ko: "참이슬 · 처음처럼 · 새로 등 시원하게 보관된 소주를 준비해 드립니다.",
+      en: "Served ice-cold to cut through rich charcoal-grilled pork and Hanwoo.",
+      ja: "キンキンに冷やした韓国焼酎をご用意しております。",
+      zh: "冰镇上桌，解腻爽口。",
+    },
+  },
+  {
+    id: "d02",
+    code: "D2",
+    category: "drinks",
+    price: 5000,
+    weight: "500ml",
+    icon: "beer",
+    name: { ko: "맥주", en: "Beer", ja: "ビール", zh: "啤酒" },
+    shortDesc: {
+      ko: "청량한 탄산으로 첫 잔을 여는 시원한 병맥주",
+      en: "Ice-cold Korean lager beer (500ml bottle).",
+      ja: "爽快なのどごしの冷たい瓶ビール（500ml）。",
+      zh: "清爽畅快的冰镇韩国瓶装啤酒（500ml）。",
+    },
+    story: {
+      ko: "소주와 섞어 '소맥'으로 즐기시거나 시원한 첫 잔으로 추천합니다.",
+      en: "Crisp Korean lager—great on its own or mixed with Soju as 'Somaek'.",
+      ja: "そのままでも、焼酎と割って「ソメク」にしても楽しめます。",
+      zh: "单喝爽口，也可与烧酒调配成韩式“烧啤”。",
+    },
+  },
+  {
+    id: "d03",
+    code: "D3",
+    category: "drinks",
+    price: 2000,
+    weight: "355ml",
+    icon: "soda",
+    options: [
+      { id: "cola", ko: "코카콜라", en: "Coca-Cola", ja: "コカ・コーラ", zh: "可口可乐" },
+      { id: "cider", ko: "칠성사이다", en: "Chilsung Cider", ja: "チルソンサイダー", zh: "七星汽水" },
+      { id: "zero", ko: "제로콜라", en: "Cola Zero", ja: "コカ・コーラ ゼロ", zh: "零度可乐" },
+    ],
+    name: { ko: "음료", en: "Soft Drink", ja: "ソフトドリンク", zh: "软饮" },
+    shortDesc: {
+      ko: "콜라 · 사이다 · 제로콜라 중 선택 가능한 시원한 탄산음료",
+      en: "Chilled Coke, Chilsung Cider, or Cola Zero.",
+      ja: "コーラ・サイダー・ゼロコーラからお選びいただけます。",
+      zh: "可选可乐、七星汽水或零度可乐。",
+    },
+    story: {
+      ko: "얼음컵이 필요하시면 주문서 요청사항에서 체크해 주세요.",
+      en: "Need an ice cup? Simply tap 'Ice water' in the table requests on checkout.",
+      ja: "氷入りグラスが必要な場合は注文画面のリクエストをお選びください。",
+      zh: "如需冰杯，可在提交订单时勾选桌边需求。",
+    },
+  },
+  {
+    id: "d04",
+    code: "D4",
+    category: "drinks",
+    price: 10000,
+    weight: { ko: "병당", en: "Per Bottle", ja: "1本あたり", zh: "每瓶" },
+    icon: "corkage",
+    name: { ko: "외부술반입", en: "Corkage (BYOB)", ja: "お酒持ち込み料", zh: "自带酒水开瓶费" },
+    shortDesc: {
+      ko: "매장으로 직접 가져오신 와인·위스키·전통주 반입 시 (병당)",
+      en: "Bring your own wine, whisky, or spirits (fee per bottle).",
+      ja: "ワイン・ウイスキーなどお持ち込みの際（1本あたり）。",
+      zh: "自带红酒、威士忌等酒水入店开瓶服务费（每瓶）。",
+    },
+    story: {
+      ko: "외부 주류 반입 시 잔과 얼음 버킷을 정성껏 세팅해 드립니다.",
+      en: "Includes glassware and ice setup for your bottle.",
+      ja: "グラスやアイスペールをご用意いたします。",
+      zh: "提供酒杯及冰桶配套服务。",
+    },
+  },
+];
+
+// App State
+const state = {
+  lang: "ko",
+  category: "all",
+  search: "",
+  tableNo: 4,
+  cart: [], // { key, itemId, optionId, qty }
+  requests: new Set(),
+  history: [], // [{ orderNo, time, items, total }]
+  activeDetail: null, // { itemId, optionId, qty }
+};
+
+function fmtPrice(n) {
+  return "₩" + n.toLocaleString("ko-KR");
+}
+
+function fmtNum(n) {
+  return n.toLocaleString("ko-KR");
+}
+
+function getWeight(item) {
+  return typeof item.weight === "object" ? item.weight[state.lang] : item.weight;
+}
+
+function getDrinkSvg(icon) {
+  if (icon === "soju") {
+    return `<svg width="34" height="52" viewBox="0 0 18 32" fill="none">
+      <path d="M7 2H11V8L14 13V28C14 29.2 13 30 11.8 30H6.2C5 30 4 29.2 4 28V13L7 8V2Z" fill="#CFE0C7" stroke="#38553A" stroke-width="1.2"/>
+      <rect x="5.5" y="16" width="7" height="7" rx="1" fill="#F3EFE6" stroke="#38553A" stroke-width="0.9"/>
+    </svg>`;
+  }
+  if (icon === "beer") {
+    return `<svg width="38" height="52" viewBox="0 0 20 32" fill="none">
+      <path d="M4 11H15V27C15 28.5 13.8 29.5 12.2 29.5H6.8C5.2 29.5 4 28.5 4 27V11Z" fill="#EDD7A3" stroke="#7A5A2B" stroke-width="1.2"/>
+      <path d="M15 14H17.5C18.5 14 19 14.8 19 16V22C19 23.2 18.5 24 17.5 24H15" stroke="#7A5A2B" stroke-width="1.2"/>
+      <path d="M3.5 11C3 8.5 5 7 7 7.8C8 6 11.5 6 12.5 7.8C14.5 7 16.5 8.5 15.5 11H3.5Z" fill="#FAF7F0" stroke="#7A5A2B" stroke-width="1.1"/>
+    </svg>`;
+  }
+  if (icon === "soda") {
+    return `<svg width="34" height="52" viewBox="0 0 18 32" fill="none">
+      <path d="M4.5 10H13.5L12.5 28C12.4 29.2 11.5 29.8 10.4 29.8H7.6C6.5 29.8 5.6 29.2 5.5 28L4.5 10Z" fill="#DFD8CA" stroke="#5A5248" stroke-width="1.2"/>
+      <line x1="10.5" y1="3" x2="9.2" y2="10" stroke="#5A5248" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="8" cy="18" r="1.1" fill="#5A5248"/>
+      <circle cx="10.6" cy="22" r="1.2" fill="#5A5248"/>
+    </svg>`;
+  }
+  return `<svg width="34" height="52" viewBox="0 0 18 32" fill="none">
+    <path d="M7.5 3H10.5V10L13.5 14.5V28C13.5 29 12.6 29.8 11.5 29.8H6.5C5.4 29.8 4.5 29 4.5 28V14.5L7.5 10V3Z" fill="#E6D5CC" stroke="#9E472A" stroke-width="1.2"/>
+    <line x1="7.5" y1="6.5" x2="10.5" y2="6.5" stroke="#9E472A" stroke-width="1.1"/>
+  </svg>`;
+}
+
+function getItemQty(itemId) {
+  return state.cart
+    .filter((c) => c.itemId === itemId)
+    .reduce((sum, c) => sum + c.qty, 0);
+}
+
+function addToCart(itemId, optionId = null, delta = 1) {
+  const item = MENU.find((m) => m.id === itemId);
+  if (!item) return;
+  const opt = optionId || (item.options ? item.options[0].id : null);
+  const key = `${itemId}::${opt || ""}`;
+  const existing = state.cart.find((c) => c.key === key);
+  if (existing) {
+    existing.qty += delta;
+    if (existing.qty <= 0) {
+      state.cart = state.cart.filter((c) => c.key !== key);
+    }
+  } else if (delta > 0) {
+    state.cart.push({ key, itemId, optionId: opt, qty: delta });
+  }
+  renderMenu();
+  renderCartFloat();
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 1500);
+}
+
+function renderLangAndCats() {
+  const t = UI[state.lang];
+  document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.lang === state.lang);
+  });
+
+  const catScroll = document.getElementById("catScroll");
+  catScroll.innerHTML = t.cats
+    .map(
+      (c) => `<button class="cat-chip ${state.category === c.id ? "active" : ""}" data-cat="${c.id}">${c.label}</button>`
+    )
+    .join("");
+}
+
+function matchesSearch(item, q) {
+  if (!q) return true;
+  const needle = q.toLowerCase();
+  const hay = [
+    item.name.ko, item.name.en, item.name.ja, item.name.zh,
+    item.shortDesc.ko, item.shortDesc.en, item.shortDesc.ja, item.shortDesc.zh,
+    item.code,
+  ].join(" ").toLowerCase();
+  return hay.includes(needle);
+}
+
+function renderCardAction(item) {
+  const t = UI[state.lang];
+  const qty = getItemQty(item.id);
+  if (qty > 0 && !item.options) {
+    return `<div class="stepper" onclick="event.stopPropagation()">
+      <button class="step-btn" data-step="${item.id}" data-delta="-1">−</button>
+      <span class="step-qty">${qty}</span>
+      <button class="step-btn" data-step="${item.id}" data-delta="1">+</button>
+    </div>`;
+  }
+  const label = qty > 0 ? `${t.add} (${qty})` : `+ ${t.add}`;
+  return `<button class="add-btn ${item.featured ? "terracotta" : ""}" data-quick-add="${item.id}">${label}</button>`;
+}
+
+function renderItemCard(item) {
+  const lang = state.lang;
+  const qty = getItemQty(item.id);
+  const subName = lang === "ko" ? item.name.en : item.name.ko;
+
+  if (item.featured) {
+    const isHanwoo = item.category === "hanwoo";
+    return `<article class="featured-card ${isHanwoo ? "hanwoo-theme" : ""}" data-open-detail="${item.id}">
+      <div class="feat-top">
+        <div class="platter-visual">
+          <img class="p-img-1" src="${item.collage[0]}" alt="" />
+          <img class="p-img-2" src="${item.collage[1]}" alt="" />
+          <img class="p-img-3" src="${item.collage[2]}" alt="" />
+        </div>
+        <div class="feat-info">
+          <div class="badge-row">
+            <span class="idx-dot ${isHanwoo ? "hanwoo-fill" : "pork-fill"}">${item.code}</span>
+            ${item.badge ? `<span class="pill-tag pill-${item.badge.type}">${item.badge.label}</span>` : ""}
+          </div>
+          <h3 class="item-title">${item.name[lang]}</h3>
+          <div class="item-subname">${subName}</div>
+          <p class="item-desc">${item.shortDesc[lang]}</p>
+        </div>
+      </div>
+      <div class="card-bottom">
+        <div class="price-meta">
+          <span class="price-val">${fmtNum(item.price)}</span>
+          <span class="weight-val">· ${getWeight(item)}</span>
+        </div>
+        ${renderCardAction(item)}
+      </div>
+    </article>`;
+  }
+
+  return `<article class="menu-card ${qty > 0 ? "in-cart" : ""}" data-open-detail="${item.id}">
+    <div class="thumb-pedestal">
+      ${item.img ? `<img src="${item.img}" alt="${item.name.ko}" />` : getDrinkSvg(item.icon)}
+    </div>
+    <div class="card-mid">
+      <div class="badge-row">
+        <span class="idx-dot">${item.code}</span>
+        ${item.badge ? `<span class="pill-tag pill-${item.badge.type}">${item.badge.label}</span>` : ""}
+      </div>
+      <h3 class="item-title">${item.name[lang]}</h3>
+      <div class="item-subname">${subName}</div>
+      <p class="item-desc">${item.shortDesc[lang]}</p>
+      <div class="card-mid-bottom">
+        <div class="price-meta">
+          <span class="price-val">${fmtNum(item.price)}</span>
+          <span class="weight-val">· ${getWeight(item)}</span>
+        </div>
+        ${renderCardAction(item)}
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderMenu() {
+  const t = UI[state.lang];
+  const body = document.getElementById("appBody");
+  const q = state.search.trim();
+
+  const filtered = MENU.filter((item) => {
+    if (!matchesSearch(item, q)) return false;
+    if (state.category === "all") return true;
+    if (state.category === "best") return !!item.popular;
+    return item.category === state.category;
+  });
+
+  let html = "";
+
+  // Show Trust Hero Banner on main views when not actively typing a search
+  if (!q && (state.category === "all" || state.category === "best" || state.category === "pork")) {
+    html += `<section class="trust-banner">
+      <div class="trust-left">
+        <span class="trust-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L12.3 3.6L15.1 3.5L16 6.2L18.2 8L17.4 10.7L18.2 13.4L16 15.2L15.1 17.9L12.3 17.8L10 19.4L7.7 17.8L4.9 17.9L4 15.2L1.8 13.4L2.6 10.7L1.8 8L4 6.2L4.9 3.5L7.7 3.6L10 2Z" stroke="#C9DEC4" stroke-width="1.6"/>
+            <path d="M6.8 10.6L9 12.8L13.5 8.2" stroke="#C9DEC4" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          ${t.trustEyebrow}
+        </span>
+        <div class="trust-title">${t.trustTitle}</div>
+        <div class="trust-sub">${t.trustSub}</div>
+      </div>
+      <button class="trust-cta" data-open-detail="p01">${t.trustCta} →</button>
+    </section>`;
+  }
+
+  if (filtered.length === 0) {
+    html += `<div class="empty-state">
+      <div style="font-size:28px;">🔍</div>
+      <p>${t.emptySearch}</p>
+    </div>`;
+  } else {
+    const groups = ["pork", "hanwoo", "addon", "drinks"];
+    for (const g of groups) {
+      const items = filtered.filter((m) => m.category === g);
+      if (items.length === 0) continue;
+      const st = t.secTitles[g];
+      html += `<div class="section-head">
+        <div class="sec-title-wrap">
+          <span class="sec-en ${g}">${st.en}</span>
+          <span class="sec-local">${st.local}</span>
+        </div>
+        <span class="sec-count">${items.length} ITEMS</span>
+      </div>`;
+      html += items.map(renderItemCard).join("");
+    }
+  }
+
+  html += `<div class="scroll-footer">${t.storeFooter}</div>`;
+  body.innerHTML = html;
+}
+
+function renderCartFloat() {
+  const t = UI[state.lang];
+  const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
+  const totalPrice = state.cart.reduce((s, c) => {
+    const item = MENU.find((m) => m.id === c.itemId);
+    return s + (item ? item.price * c.qty : 0);
+  }, 0);
+
+  document.getElementById("cartCountBadge").textContent = totalQty;
+  document.getElementById("cartFloatLabel").textContent = t.cartView;
+  document.getElementById("cartFloatTotal").textContent = fmtPrice(totalPrice);
+  document.getElementById("cartFloatWrap").classList.toggle("show", totalQty > 0);
+
+  const histCount = state.history.reduce((s, h) => s + h.items.reduce((a, b) => a + b.qty, 0), 0);
+  const dot = document.getElementById("historyDot");
+  dot.textContent = histCount;
+  dot.classList.toggle("show", histCount > 0);
+}
+
+// Open Menu Detail Bottom Sheet
+function openDetail(itemId) {
+  const item = MENU.find((m) => m.id === itemId);
+  if (!item) return;
+  state.activeDetail = {
+    itemId,
+    optionId: item.options ? item.options[0].id : null,
+    qty: 1,
+  };
+  renderDetailSheet();
+  openSheet("detailSheet");
+}
+
+function renderDetailSheet() {
+  const d = state.activeDetail;
+  if (!d) return;
+  const item = MENU.find((m) => m.id === d.itemId);
+  const t = UI[state.lang];
+  const lang = state.lang;
+
+  const trustChip =
+    item.category === "pork"
+      ? `<span class="detail-trust-chip">✓ HACCP · 무항생제</span>`
+      : item.category === "hanwoo"
+      ? `<span class="detail-trust-chip" style="background:rgba(106,79,56,0.92);">★ 100% 국내산 한우</span>`
+      : "";
+
+  let heroMedia = "";
+  if (item.collage) {
+    heroMedia = `<div class="collage-wrap">
+      <img class="c1" src="${item.collage[0]}" alt="" />
+      <img class="c2" src="${item.collage[1]}" alt="" />
+      <img class="c3" src="${item.collage[2]}" alt="" />
+    </div>`;
+  } else if (item.img) {
+    heroMedia = `<img class="single-hero" src="${item.img}" alt="${item.name.ko}" />`;
+  } else {
+    heroMedia = `<div style="transform:scale(1.6);">${getDrinkSvg(item.icon)}</div>`;
+  }
+
+  let breakdownHtml = "";
+  if (item.cuts) {
+    breakdownHtml = `<div class="breakdown-box">
+      <div class="breakdown-title">${t.platterBreakdown}</div>
+      <div class="breakdown-grid">
+        ${item.cuts
+          .map(
+            (c) => `<div class="cut-mini">
+              <img src="${c.img}" alt="" />
+              <div>
+                <div class="cut-mini-name">${c[lang]}</div>
+                <div class="cut-mini-sub">${lang === "ko" ? c.en : c.ko}</div>
+              </div>
+            </div>`
+          )
+          .join("")}
+      </div>
+    </div>`;
+  }
+
+  let optionsHtml = "";
+  if (item.options) {
+    optionsHtml = `<div class="option-section">
+      <div class="option-head">
+        <span class="option-title">${t.optionSelect}</span>
+        <span class="option-req">${t.optionRequired}</span>
+      </div>
+      <div class="option-pills">
+        ${item.options
+          .map(
+            (opt) => `<button class="opt-pill ${d.optionId === opt.id ? "selected" : ""}" data-pick-opt="${opt.id}">${opt[lang]}</button>`
+          )
+          .join("")}
+      </div>
+    </div>`;
+  }
+
+  document.getElementById("detailBody").innerHTML = `
+    <div class="detail-hero">
+      ${trustChip}
+      ${heroMedia}
+      <span class="detail-weight-chip">${getWeight(item)}</span>
+    </div>
+    <div class="detail-title-row">
+      <h2 class="detail-title">${item.name[lang]}</h2>
+      <span class="detail-price">${fmtPrice(item.price)}</span>
+    </div>
+    <div class="detail-multilang">${item.name.ko} · ${item.name.en} · ${item.name.ja} · ${item.name.zh}</div>
+    <p class="detail-story">${item.story[lang]}</p>
+    ${item.tip ? `<div class="tip-box">
+      <div class="tip-label">${t.grillingTip}</div>
+      <div class="tip-text">${item.tip[lang]}</div>
+    </div>` : ""}
+    ${breakdownHtml}
+    ${optionsHtml}
+  `;
+
+  document.getElementById("detailFooter").innerHTML = `
+    <div class="sheet-stepper">
+      <button id="dMinus">−</button>
+      <span>${d.qty}</span>
+      <button id="dPlus">+</button>
+    </div>
+    <button class="primary-cta" id="dAddBtn">
+      <span>${fmtPrice(item.price * d.qty)}</span>
+      <span>· ${t.addToCart}</span>
+    </button>
+  `;
+}
+
+// Open Cart Sheet
+function openCartSheet(mode = "cart") {
+  renderCartSheet(mode);
+  openSheet("cartSheet");
+}
+
+function renderCartSheet(mode = "cart") {
+  const t = UI[state.lang];
+  const lang = state.lang;
+  const wrap = document.getElementById("cartSheetInner");
+
+  if (mode === "history") {
+    let body = "";
+    if (state.history.length === 0) {
+      body = `<div class="empty-state"><div style="font-size:28px;">🧾</div><p>${t.historyEmpty}</p></div>`;
+    } else {
+      body = state.history
+        .map(
+          (h) => `<div class="confirm-receipt">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:11.5px;font-weight:800;color:var(--olive);">
+              <span>${h.orderNo}</span><span>${h.time}</span>
+            </div>
+            ${h.items
+              .map(
+                (ci) => `<div class="cr-row">
+                  <span>${ci.name} × ${ci.qty}</span>
+                  <span style="font-family:var(--font-num);font-weight:700;">${fmtPrice(ci.price * ci.qty)}</span>
+                </div>`
+              )
+              .join("")}
+            <div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid var(--card-border);font-weight:800;font-size:13px;">
+              <span>${t.subtotal}</span>
+              <span style="font-family:var(--font-num);color:var(--terracotta);">${fmtPrice(h.total)}</span>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+    wrap.innerHTML = `
+      <div class="receipt-header">
+        <span class="receipt-title">${t.historyTitle}</span>
+        <span class="receipt-table">TABLE 0${state.tableNo}</span>
+      </div>
+      <div class="sheet-scroll" style="padding-top:14px;">${body}</div>
+    `;
+    return;
+  }
+
+  if (mode === "confirmed") {
+    const latest = state.history[0];
+    wrap.innerHTML = `
+      <div class="sheet-scroll">
+        <div class="confirm-view">
+          <div class="confirm-check">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13L9.5 17.5L19 7.5" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="confirm-code">${latest.orderNo} · TABLE 0${state.tableNo}</div>
+          <h2 class="confirm-title">${t.confirmTitle}</h2>
+          <p class="confirm-sub">${t.confirmSub}</p>
+          <div class="confirm-receipt">
+            ${latest.items
+              .map(
+                (ci) => `<div class="cr-row">
+                  <span>${ci.name} × ${ci.qty}</span>
+                  <span style="font-family:var(--font-num);font-weight:700;">${fmtPrice(ci.price * ci.qty)}</span>
+                </div>`
+              )
+              .join("")}
+            <div style="display:flex;justify-content:space-between;padding-top:9px;margin-top:4px;border-top:1px solid var(--card-border);font-weight:800;font-size:14px;">
+              <span>${t.subtotal}</span>
+              <span style="font-family:var(--font-num);color:var(--terracotta);">${fmtPrice(latest.total)}</span>
+            </div>
+          </div>
+          <button class="primary-cta" style="width:100%;" data-close>${t.orderMore}</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const totalPrice = state.cart.reduce((s, c) => {
+    const item = MENU.find((m) => m.id === c.itemId);
+    return s + (item ? item.price * c.qty : 0);
+  }, 0);
+
+  if (state.cart.length === 0) {
+    wrap.innerHTML = `
+      <div class="receipt-header">
+        <span class="receipt-title">${t.orderTitle}</span>
+        <span class="receipt-table">TABLE 0${state.tableNo}</span>
+      </div>
+      <div class="sheet-scroll">
+        <div class="empty-state"><div style="font-size:30px;">🛒</div><p>${t.emptyCart}</p></div>
+      </div>
+    `;
+    return;
+  }
+
+  const itemsHtml = state.cart
+    .map((c) => {
+      const item = MENU.find((m) => m.id === c.itemId);
+      const optObj = item.options ? item.options.find((o) => o.id === c.optionId) : null;
+      return `<div class="cart-item-row">
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name[lang]}</div>
+          ${optObj ? `<div class="cart-item-opt">↳ ${optObj[lang]}</div>` : ""}
+          <div class="cart-item-price">${fmtPrice(item.price * c.qty)}</div>
+        </div>
+        <div class="stepper">
+          <button class="step-btn" data-cart-key="${c.key}" data-delta="-1">−</button>
+          <span class="step-qty">${c.qty}</span>
+          <button class="step-btn" data-cart-key="${c.key}" data-delta="1">+</button>
+        </div>
+      </div>`;
+    })
+    .join("");
+
+  const upsellIds = ["a02", "d01", "d02", "d03"].filter((id) => getItemQty(id) === 0);
+  const upsellHtml =
+    upsellIds.length > 0
+      ? `<div class="upsell-strip">
+          <div class="req-label">${t.upsellTitle}</div>
+          <div class="upsell-row">
+            ${upsellIds
+              .map((id) => {
+                const m = MENU.find((x) => x.id === id);
+                return `<div class="upsell-card" data-upsell="${id}">
+                  <div>
+                    <div class="upsell-name">${m.name[lang]}</div>
+                    <div class="upsell-price">${fmtPrice(m.price)}</div>
+                  </div>
+                  <span class="upsell-plus">+</span>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </div>`
+      : "";
+
+  wrap.innerHTML = `
+    <div class="receipt-header">
+      <span class="receipt-title">${t.orderTitle}</span>
+      <span class="receipt-table">TABLE 0${state.tableNo}</span>
+    </div>
+    <div class="sheet-scroll">
+      ${itemsHtml}
+      <div class="req-box">
+        <div class="req-label">${t.requestsLabel}</div>
+        <div class="req-tags">
+          ${t.requestTags
+            .map(
+              (tag) => `<button class="req-tag ${state.requests.has(tag) ? "active" : ""}" data-req="${tag}">${tag}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+      ${upsellHtml}
+      <div class="summary-box">
+        <div class="sum-line"><span>${t.vatNote}</span><span>TABLE 0${state.tableNo}</span></div>
+        <div class="sum-total">
+          <span>${t.subtotal}</span>
+          <span class="sum-total-val">${fmtPrice(totalPrice)}</span>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-footer">
+      <button class="primary-cta" id="sendOrderBtn">${fmtPrice(totalPrice)} · ${t.sendOrder}</button>
+    </div>
+  `;
+}
+
+function openSheet(id) {
+  closeAllSheets();
+  document.getElementById("backdrop").classList.add("open");
+  const s = document.getElementById(id);
+  s.classList.add("open");
+  s.setAttribute("aria-hidden", "false");
+}
+
+function closeAllSheets() {
+  document.getElementById("backdrop").classList.remove("open");
+  document.querySelectorAll(".sheet").forEach((s) => {
+    s.classList.remove("open");
+    s.setAttribute("aria-hidden", "true");
+  });
+}
+
+// Event Delegation
+document.getElementById("langBar").addEventListener("click", (e) => {
+  const btn = e.target.closest(".lang-btn");
+  if (!btn) return;
+  state.lang = btn.dataset.lang;
+  renderLangAndCats();
+  renderMenu();
+  renderCartFloat();
+});
+
+document.getElementById("catScroll").addEventListener("click", (e) => {
+  const chip = e.target.closest(".cat-chip");
+  if (!chip) return;
+  state.category = chip.dataset.cat;
+  renderLangAndCats();
+  renderMenu();
+  document.getElementById("appBody").scrollTop = 0;
+});
+
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+searchInput.addEventListener("input", (e) => {
+  state.search = e.target.value;
+  searchClear.classList.toggle("show", state.search.length > 0);
+  renderMenu();
+});
+searchClear.addEventListener("click", () => {
+  state.search = "";
+  searchInput.value = "";
+  searchClear.classList.remove("show");
+  renderMenu();
+});
+
+document.getElementById("tableBtn").addEventListener("click", () => {
+  state.tableNo = (state.tableNo % 9) + 1;
+  document.getElementById("tableBtn").textContent = `TABLE 0${state.tableNo}`;
+});
+
+document.getElementById("historyBtn").addEventListener("click", () => openCartSheet("history"));
+document.getElementById("openCartBtn").addEventListener("click", () => openCartSheet("cart"));
+document.getElementById("backdrop").addEventListener("click", closeAllSheets);
+
+document.getElementById("appShell").addEventListener("click", (e) => {
+  if (e.target.closest("[data-close]")) {
+    closeAllSheets();
+    return;
+  }
+
+  // Inline card stepper
+  const stepBtn = e.target.closest("[data-step]");
+  if (stepBtn) {
+    e.stopPropagation();
+    addToCart(stepBtn.dataset.step, null, Number(stepBtn.dataset.delta));
+    return;
+  }
+
+  // Quick Add button
+  const quickBtn = e.target.closest("[data-quick-add]");
+  if (quickBtn) {
+    e.stopPropagation();
+    const id = quickBtn.dataset.quickAdd;
+    const item = MENU.find((m) => m.id === id);
+    if (item && item.options) {
+      openDetail(id);
+    } else {
+      addToCart(id, null, 1);
+      showToast(UI[state.lang].toastAdded);
+    }
+    return;
+  }
+
+  // Open detail modal
+  const detailTrigger = e.target.closest("[data-open-detail]");
+  if (detailTrigger) {
+    openDetail(detailTrigger.dataset.openDetail);
+    return;
+  }
+
+  // Option selection inside detail sheet
+  const optBtn = e.target.closest("[data-pick-opt]");
+  if (optBtn && state.activeDetail) {
+    state.activeDetail.optionId = optBtn.dataset.pickOpt;
+    renderDetailSheet();
+    return;
+  }
+
+  // Detail sheet qty & add
+  if (e.target.id === "dMinus" && state.activeDetail) {
+    if (state.activeDetail.qty > 1) {
+      state.activeDetail.qty -= 1;
+      renderDetailSheet();
+    }
+    return;
+  }
+  if (e.target.id === "dPlus" && state.activeDetail) {
+    state.activeDetail.qty += 1;
+    renderDetailSheet();
+    return;
+  }
+  if (e.target.closest("#dAddBtn") && state.activeDetail) {
+    addToCart(state.activeDetail.itemId, state.activeDetail.optionId, state.activeDetail.qty);
+    closeAllSheets();
+    showToast(UI[state.lang].toastAdded);
+    return;
+  }
+
+  // Cart sheet stepper
+  const cartStep = e.target.closest("[data-cart-key]");
+  if (cartStep) {
+    const key = cartStep.dataset.cartKey;
+    const delta = Number(cartStep.dataset.delta);
+    const entry = state.cart.find((c) => c.key === key);
+    if (entry) {
+      entry.qty += delta;
+      if (entry.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
+      renderMenu();
+      renderCartFloat();
+      renderCartSheet("cart");
+    }
+    return;
+  }
+
+  // Request tags
+  const reqTag = e.target.closest("[data-req]");
+  if (reqTag) {
+    const val = reqTag.dataset.req;
+    if (state.requests.has(val)) state.requests.delete(val);
+    else state.requests.add(val);
+    renderCartSheet("cart");
+    return;
+  }
+
+  // Upsell add
+  const up = e.target.closest("[data-upsell]");
+  if (up) {
+    addToCart(up.dataset.upsell, null, 1);
+    renderCartSheet("cart");
+    return;
+  }
+
+  // Submit Order
+  if (e.target.id === "sendOrderBtn") {
+    const lang = state.lang;
+    const items = state.cart.map((c) => {
+      const m = MENU.find((x) => x.id === c.itemId);
+      const o = m.options ? m.options.find((x) => x.id === c.optionId) : null;
+      return {
+        name: o ? `${m.name[lang]} (${o[lang]})` : m.name[lang],
+        qty: c.qty,
+        price: m.price,
+      };
+    });
+    const total = items.reduce((s, x) => s + x.price * x.qty, 0);
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    state.history.unshift({
+      orderNo: `#GT-0${40 + state.history.length + 1}`,
+      time: `${hh}:${mm}`,
+      items,
+      total,
+    });
+    state.cart = [];
+    state.requests.clear();
+    renderMenu();
+    renderCartFloat();
+    renderCartSheet("confirmed");
+  }
+});
+
+// Initialize + URL Query Support for Multi-Screen Previews
+(function init() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("frame") === "clean") {
+    document.body.classList.add("clean-frame");
+  }
+  const langParam = params.get("lang");
+  if (langParam && UI[langParam]) state.lang = langParam;
+
+  const catParam = params.get("cat");
+  if (catParam) state.category = catParam;
+
+  // Optional demo cart pre-fill via ?demo=1
+  if (params.get("demo") === "1") {
+    state.cart = [
+      { key: "p01::", itemId: "p01", optionId: null, qty: 1 },
+      { key: "a02::mul", itemId: "a02", optionId: "mul", qty: 1 },
+      { key: "d01::", itemId: "d01", optionId: null, qty: 2 },
+    ];
+  }
+
+  renderLangAndCats();
+  renderMenu();
+  renderCartFloat();
+
+  const view = params.get("view");
+  if (view === "detail") {
+    openDetail(params.get("id") || "p01");
+  } else if (view === "cart") {
+    if (state.cart.length === 0) {
+      state.cart = [
+        { key: "p01::", itemId: "p01", optionId: null, qty: 1 },
+        { key: "a02::mul", itemId: "a02", optionId: "mul", qty: 1 },
+        { key: "d01::", itemId: "d01", optionId: null, qty: 2 },
+      ];
+      renderMenu();
+      renderCartFloat();
+    }
+    openCartSheet("cart");
+  }
+
+  // Live auto-reload when served from local preview server
+  if (window.location.protocol === "http:" && (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost")) {
+    let lastVer = null;
+    setInterval(async () => {
+      try {
+        const r = await fetch("/__version", { cache: "no-store" });
+        if (!r.ok) return;
+        const v = await r.text();
+        if (lastVer !== null && v !== lastVer) {
+          sessionStorage.setItem("gatgol_scroll", String(document.getElementById("appBody").scrollTop));
+          sessionStorage.setItem("gatgol_lang", state.lang);
+          sessionStorage.setItem("gatgol_cat", state.category);
+          window.location.reload();
+        }
+        lastVer = v;
+      } catch {}
+    }, 700);
+
+    const savedLang = sessionStorage.getItem("gatgol_lang");
+    const savedCat = sessionStorage.getItem("gatgol_cat");
+    const savedScroll = sessionStorage.getItem("gatgol_scroll");
+    if (savedLang && UI[savedLang]) {
+      state.lang = savedLang;
+      if (savedCat) state.category = savedCat;
+      renderLangAndCats();
+      renderMenu();
+      renderCartFloat();
+      sessionStorage.removeItem("gatgol_lang");
+      sessionStorage.removeItem("gatgol_cat");
+    }
+    if (savedScroll) {
+      requestAnimationFrame(() => {
+        document.getElementById("appBody").scrollTop = Number(savedScroll) || 0;
+      });
+      sessionStorage.removeItem("gatgol_scroll");
+    }
+  }
+})();
+</script>
+</body>
+</html>
