@@ -147,6 +147,11 @@
           <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded-full transition">中文</button>
         </nav>
 
+        <!-- Voice Translator Button -->
+        <button type="button" id="openVoiceTranslatorBtn" class="px-3 py-1.5 rounded-full border editorial-border bg-[#FFFDF9] text-xs font-semibold theme-ink hover:bg-[#EAE3D7] transition inline-flex items-center gap-1">
+          <span>🎙️</span><span id="voiceBtnLabel">음성 번역</span>
+        </button>
+
         <!-- Edit Mode Toggle -->
         <button type="button" id="toggleEditModeBtn" class="px-3 py-1.5 rounded-full border editorial-border bg-[#FFFDF9] text-xs font-semibold theme-ink hover:bg-[#EAE3D7] transition">
           메뉴 편집
@@ -251,8 +256,71 @@
           <span id="modalTotalValue" class="text-xl font-bold theme-accent">₩0</span>
         </div>
         <div class="flex gap-2">
+          <button type="button" id="modalSpeakOrderBtn" class="px-3 py-2 rounded-xl border editorial-border bg-[#FFFDF9] text-xs font-semibold hover:bg-[#F6F2EA] inline-flex items-center gap-1" title="Speak Korean order">🔊 <span id="modalSpeakLabel">음성 읽기</span></button>
           <button type="button" id="modalClearBtn" class="px-3.5 py-2 rounded-xl border editorial-border bg-[#FFFDF9] text-xs font-semibold hover:bg-[#F6F2EA]"></button>
           <button type="button" id="modalDoneBtn" class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-bold"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Language Voice Translator Modal -->
+  <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-black/55 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="voiceModalTitle">
+    <div class="bg-[#FFFDF9] w-full sm:max-w-lg rounded-t-2xl sm:rounded-2xl border editorial-border shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b editorial-border flex items-center justify-between">
+        <div>
+          <h3 id="voiceModalTitle" class="text-base sm:text-lg font-bold">🎙️ 언어별 음성 번역기</h3>
+          <p id="voiceModalSub" class="text-xs theme-muted mt-0.5">마이크로 말하거나 문장을 입력하면 4개국어로 번역하고 음성으로 들려줍니다.</p>
+        </div>
+        <button type="button" id="closeVoiceModalBtn" class="w-8 h-8 rounded-full border editorial-border flex items-center justify-center text-sm font-bold hover:bg-[#F6F2EA]">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Source & Target Language Selector -->
+        <div class="flex items-center gap-2">
+          <select id="voiceSourceLang" class="flex-1 px-3 py-2 rounded-xl border editorial-border bg-[#FFFDF9] text-xs sm:text-sm font-semibold theme-ink">
+            <option value="ko">한국어 (Korean)</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文 (简体)</option>
+          </select>
+          <button type="button" id="voiceSwapBtn" class="px-3 py-2 rounded-xl border editorial-border bg-[#F6F2EA] text-sm font-bold hover:bg-[#EAE3D7] transition" title="Swap languages">⇄</button>
+          <select id="voiceTargetLang" class="flex-1 px-3 py-2 rounded-xl border editorial-border bg-[#FFFDF9] text-xs sm:text-sm font-semibold theme-ink">
+            <option value="ko">한국어 (Korean)</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="zh">中文 (简体)</option>
+          </select>
+        </div>
+
+        <!-- Quick Restaurant Phrases -->
+        <div>
+          <div id="voicePhrasesLabel" class="text-[11px] font-bold theme-muted uppercase tracking-wide mb-1.5">자주 쓰는 식당 회화</div>
+          <div id="voiceQuickPhrases" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Speech Input & Textarea -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="voiceMicBtn" class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition">
+              <span>🎙️</span><span id="voiceMicLabel">음성 입력</span>
+            </button>
+            <span id="voiceStatusText" class="text-xs theme-muted truncate"></span>
+          </div>
+          <textarea id="voiceInputText" rows="2" class="w-full px-3 py-2.5 rounded-xl border editorial-border bg-white text-sm theme-ink" placeholder="번역할 내용을 말하거나 입력하세요..."></textarea>
+          <div class="flex items-center justify-end gap-2">
+            <button type="button" id="voiceSpeakSourceBtn" class="px-3 py-1.5 rounded-xl border editorial-border bg-[#F6F2EA] text-xs font-semibold hover:bg-[#EAE3D7]">🔊 <span id="voiceSpeakSourceLabel">원문 듣기</span></button>
+            <button type="button" id="voiceTranslateBtn" class="px-4 py-1.5 rounded-xl bg-[#1F1C18] text-[#FFFDF9] text-xs font-bold hover:opacity-90">번역하기</button>
+          </div>
+        </div>
+
+        <!-- Translation Result -->
+        <div class="rounded-2xl border editorial-border bg-[#F6F2EA] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="voiceResultLabel" class="text-[11px] font-bold theme-muted uppercase tracking-wide">번역 결과</span>
+            <button type="button" id="voiceSpeakTargetBtn" class="btn-accent px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1">🔊 <span id="voiceSpeakTargetLabel">음성 듣기</span></button>
+          </div>
+          <div id="voiceOutputText" class="text-base sm:text-lg font-bold theme-ink min-h-[2.5rem] leading-snug">-</div>
         </div>
       </div>
     </div>
@@ -269,7 +337,10 @@
       <div class="p-5 overflow-y-auto space-y-4 flex-1">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h3 id="detailTitle" class="text-xl font-bold theme-ink"></h3>
+            <div class="flex items-center gap-2">
+              <h3 id="detailTitle" class="text-xl font-bold theme-ink"></h3>
+              <button type="button" id="detailSpeakBtn" class="w-7 h-7 rounded-full border editorial-border bg-[#F6F2EA] text-xs flex items-center justify-center hover:bg-[#EAE3D7] shrink-0" title="Listen">🔊</button>
+            </div>
             <p id="detailKoreanName" class="text-xs font-semibold theme-muted mt-0.5"></p>
           </div>
           <div class="text-right shrink-0">
@@ -440,7 +511,21 @@
         editBtnDone: "편집 완료",
         footerAddress: "서울 중구 다산로 128-14 1층 (신당동) · 0507-1389-5684",
         footerHours: "영업시간: 월~토 11:30–21:30 (브레이크타임 14:30–17:00 · 라스트오더 21:00 · 일요일 휴무)",
-        footerAllergyNote: "알레르기(돼지고기·쇠고기·대두·밀·새우 등)가 있는 분은 주문 전 직원에게 알려주세요."
+        footerAllergyNote: "알레르기(돼지고기·쇠고기·대두·밀·새우 등)가 있는 분은 주문 전 직원에게 알려주세요.",
+        voiceBtnLabel: "음성 번역",
+        modalSpeakLabel: "음성 읽기",
+        voiceModalTitle: "🎙️ 언어별 음성 번역기",
+        voiceModalSub: "마이크로 말하거나 문장을 입력하면 4개국어로 번역하고 음성으로 들려줍니다.",
+        voicePhrasesLabel: "자주 쓰는 식당 회화",
+        voiceMicLabel: "음성 입력",
+        voiceMicListening: "듣고 있습니다...",
+        voicePlaceholder: "번역할 내용을 말하거나 입력하세요...",
+        voiceSpeakSourceLabel: "원문 듣기",
+        voiceTranslateBtn: "번역하기",
+        voiceResultLabel: "번역 결과",
+        voiceSpeakTargetLabel: "음성 듣기",
+        voiceTranslating: "번역 중...",
+        voiceUnsupported: "이 브라우저는 음성 인식을 지원하지 않습니다. 텍스트를 입력하거나 아래 회화를 선택하세요."
       },
       en: {
         brandSubtitle: "Sindang-dong, Seoul · Korean Antibiotic-Free Pork & Hanwoo",
@@ -475,7 +560,21 @@
         editBtnDone: "Done Editing",
         footerAddress: "1F, 128-14 Dasan-ro, Jung-gu, Seoul · +82-507-1389-5684",
         footerHours: "Hours: Mon–Sat 11:30–21:30 (Break 14:30–17:00 · Last Order 21:00 · Closed Sun)",
-        footerAllergyNote: "Please inform our staff of any food allergies (pork, beef, soy, wheat, shrimp, etc.) before ordering."
+        footerAllergyNote: "Please inform our staff of any food allergies (pork, beef, soy, wheat, shrimp, etc.) before ordering.",
+        voiceBtnLabel: "Voice Translate",
+        modalSpeakLabel: "Read Aloud",
+        voiceModalTitle: "🎙️ 4-Language Voice Translator",
+        voiceModalSub: "Speak or type to translate across 4 languages and play the pronunciation aloud.",
+        voicePhrasesLabel: "Quick Restaurant Phrases",
+        voiceMicLabel: "Speak",
+        voiceMicListening: "Listening...",
+        voicePlaceholder: "Speak or type something to translate...",
+        voiceSpeakSourceLabel: "Play Source",
+        voiceTranslateBtn: "Translate",
+        voiceResultLabel: "Translation",
+        voiceSpeakTargetLabel: "Play Audio",
+        voiceTranslating: "Translating...",
+        voiceUnsupported: "Voice input is not supported in this browser. Type text or tap a quick phrase below."
       },
       ja: {
         brandSubtitle: "ソウル新堂洞 · 韓国産無抗生剤豚肉＆韓牛専門店",
@@ -510,7 +609,21 @@
         editBtnDone: "編集完了",
         footerAddress: "ソウル特別市中区茶山路 128-14 1階 (新堂洞) · 0507-1389-5684",
         footerHours: "営業時間: 月〜土 11:30–21:30 (休憩 14:30–17:00 · L.O. 21:00 · 日曜定休)",
-        footerAllergyNote: "アレルギー（豚肉・牛肉・大豆・小麦・えび等）をお持ちの方は事前にお知らせください。"
+        footerAllergyNote: "アレルギー（豚肉・牛肉・大豆・小麦・えび等）をお持ちの方は事前にお知らせください。",
+        voiceBtnLabel: "音声翻訳",
+        modalSpeakLabel: "音声で読む",
+        voiceModalTitle: "🎙️ 4ヶ国語 音声翻訳機",
+        voiceModalSub: "マイクで話すか文字を入力すると、翻訳と音声再生ができます。",
+        voicePhrasesLabel: "よく使うフレーズ",
+        voiceMicLabel: "音声入力",
+        voiceMicListening: "聞き取り中...",
+        voicePlaceholder: "翻訳したい内容を入力または話してください...",
+        voiceSpeakSourceLabel: "原文を聞く",
+        voiceTranslateBtn: "翻訳する",
+        voiceResultLabel: "翻訳結果",
+        voiceSpeakTargetLabel: "音声を聞く",
+        voiceTranslating: "翻訳中...",
+        voiceUnsupported: "このブラウザは音声入力に未対応です。文字入力または定型文をご利用ください。"
       },
       zh: {
         brandSubtitle: "首尔新堂洞 · 韩国产无抗生素猪肉 & 韩牛专门店",
@@ -545,7 +658,21 @@
         editBtnDone: "完成编辑",
         footerAddress: "首尔市中区茶山路 128-14 1楼 (新堂洞) · 0507-1389-5684",
         footerHours: "营业时间: 周一至周六 11:30–21:30 (午休 14:30–17:00 · 截止点餐 21:00 · 周日休息)",
-        footerAllergyNote: "如对猪肉、牛肉、大豆、小麦或虾类等过敏，请在点餐前告知店员。"
+        footerAllergyNote: "如对猪肉、牛肉、大豆、小麦或虾类等过敏，请在点餐前告知店员。",
+        voiceBtnLabel: "语音翻译",
+        modalSpeakLabel: "语音播报",
+        voiceModalTitle: "🎙️ 四语语音翻译器",
+        voiceModalSub: "支持语音输入或文字输入，实时翻译并播放四语语音。",
+        voicePhrasesLabel: "常用点餐短语",
+        voiceMicLabel: "语音输入",
+        voiceMicListening: "正在聆听...",
+        voicePlaceholder: "请说话或输入需要翻译的内容...",
+        voiceSpeakSourceLabel: "听原文",
+        voiceTranslateBtn: "翻译",
+        voiceResultLabel: "翻译结果",
+        voiceSpeakTargetLabel: "播放语音",
+        voiceTranslating: "翻译中...",
+        voiceUnsupported: "当前浏览器不支持语音识别，请输入文字或点击下方常用短语。"
       }
     };
 
@@ -1557,6 +1684,7 @@
       document.getElementById("modalTitle").textContent = t.modalTitle;
       document.getElementById("modalSub").textContent = t.modalSub;
       document.getElementById("modalTotalLabel").textContent = t.modalTotalLabel;
+      document.getElementById("modalSpeakLabel").textContent = t.modalSpeakLabel;
       document.getElementById("modalClearBtn").textContent = t.clear;
       document.getElementById("modalDoneBtn").textContent = t.modalDone;
 
@@ -1606,6 +1734,7 @@
       document.documentElement.lang = state.lang;
 
       document.getElementById("brandSubtitle").textContent = t.brandSubtitle;
+      document.getElementById("voiceBtnLabel").textContent = t.voiceBtnLabel;
       document.getElementById("badgeHaccp").textContent = t.badgeHaccp;
       document.getElementById("badgeAntibiotic").textContent = t.badgeAntibiotic;
       document.getElementById("heroHeadline").textContent = t.heroHeadline;
@@ -1682,6 +1811,7 @@
               <div class="flex items-center justify-between gap-2 pt-2.5 border-t editorial-border">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   ${allergyHtml}
+                  <button type="button" class="speak-item-btn w-6 h-6 rounded-full border editorial-border bg-[#F6F2EA] text-[11px] flex items-center justify-center hover:bg-[#EAE3D7]" data-id="${item.id}" title="Listen">🔊</button>
                   ${hasDetail ? `<button type="button" class="detail-trigger text-[11px] font-semibold theme-muted underline hover:theme-ink" data-id="${item.id}">${t.details}</button>` : ""}
                   ${state.editMode ? `<button type="button" class="edit-item-btn text-[11px] font-bold theme-ink bg-[#EAE3D7] px-2 py-0.5 rounded-md hover:bg-[#D6CCBC]" data-id="${item.id}">${t.edit}</button>` : ""}
                 </div>
@@ -1706,6 +1836,13 @@
 
       container.querySelectorAll(".detail-trigger").forEach((el) => {
         el.addEventListener("click", () => openDetailModal(el.dataset.id));
+      });
+      container.querySelectorAll(".speak-item-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const item = menuItems.find((m) => m.id === btn.dataset.id);
+          if (item) speakText(item.name[state.lang] || item.name.ko, state.lang);
+        });
       });
       container.querySelectorAll(".edit-item-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
@@ -1809,6 +1946,256 @@
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
+    });
+
+    // ==========================================
+    // 4-Language Voice Translator (STT + TTS)
+    // ==========================================
+    const SPEECH_LOCALES = {
+      ko: "ko-KR",
+      en: "en-US",
+      ja: "ja-JP",
+      zh: "zh-CN"
+    };
+
+    const QUICK_PHRASES = [
+      { ko: "물 좀 주세요", en: "Water, please.", ja: "お水をください。", zh: "请给我水。" },
+      { ko: "불판 갈아주세요", en: "Please change the grill grate.", ja: "網を替えてください。", zh: "请换一下烤盘。" },
+      { ko: "반찬 더 주세요", en: "More side dishes, please.", ja: "おかずをお代わりください。", zh: "请再加点小菜。" },
+      { ko: "김치 더 주세요", en: "More kimchi, please.", ja: "キムチをお代わりください。", zh: "请再加点辛奇。" },
+      { ko: "많이 맵나요?", en: "Is it very spicy?", ja: "かなり辛いですか？", zh: "很辣吗？" },
+      { ko: "화장실이 어디예요?", en: "Where is the restroom?", ja: "お手洗いはどこですか？", zh: "洗手间在哪里？" },
+      { ko: "계산할게요", en: "Check, please.", ja: "お会計お願いします。", zh: "请结账。" },
+      { ko: "여기 주문할게요", en: "We are ready to order.", ja: "すみません、注文お願いします。", zh: "这里点餐。" }
+    ];
+
+    let activeRecognition = null;
+    let isListening = false;
+
+    function speakText(text, lang) {
+      if (!text || !("speechSynthesis" in window)) {
+        showToast("Speech playback is not supported.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = SPEECH_LOCALES[lang] || "ko-KR";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderVoiceModal() {
+      const t = UI_COPY[state.lang];
+      document.getElementById("voiceModalTitle").textContent = t.voiceModalTitle;
+      document.getElementById("voiceModalSub").textContent = t.voiceModalSub;
+      document.getElementById("voicePhrasesLabel").textContent = t.voicePhrasesLabel;
+      document.getElementById("voiceMicLabel").textContent = isListening ? t.voiceMicListening : t.voiceMicLabel;
+      document.getElementById("voiceInputText").placeholder = t.voicePlaceholder;
+      document.getElementById("voiceSpeakSourceLabel").textContent = t.voiceSpeakSourceLabel;
+      document.getElementById("voiceTranslateBtn").textContent = t.voiceTranslateBtn;
+      document.getElementById("voiceResultLabel").textContent = t.voiceResultLabel;
+      document.getElementById("voiceSpeakTargetLabel").textContent = t.voiceSpeakTargetLabel;
+
+      const srcLang = document.getElementById("voiceSourceLang").value;
+      const phrasesWrap = document.getElementById("voiceQuickPhrases");
+      phrasesWrap.innerHTML = "";
+      QUICK_PHRASES.forEach((p, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "px-2.5 py-1 rounded-full border editorial-border bg-[#FFFDF9] text-xs font-medium theme-ink hover:bg-[#EAE3D7] transition";
+        chip.textContent = p[srcLang] || p.ko;
+        chip.addEventListener("click", () => {
+          const tgtLang = document.getElementById("voiceTargetLang").value;
+          document.getElementById("voiceInputText").value = p[srcLang] || p.ko;
+          document.getElementById("voiceOutputText").textContent = p[tgtLang] || p.ko;
+          speakText(p[tgtLang] || p.ko, tgtLang);
+        });
+        phrasesWrap.appendChild(chip);
+      });
+    }
+
+    function openVoiceModal() {
+      const srcSelect = document.getElementById("voiceSourceLang");
+      const tgtSelect = document.getElementById("voiceTargetLang");
+      srcSelect.value = state.lang;
+      tgtSelect.value = state.lang === "ko" ? "en" : "ko";
+      document.getElementById("voiceStatusText").textContent = "";
+      document.getElementById("voiceModal").classList.remove("hidden");
+      renderVoiceModal();
+    }
+
+    function closeVoiceModal() {
+      if (activeRecognition && isListening) {
+        try { activeRecognition.stop(); } catch (e) {}
+      }
+      isListening = false;
+      document.getElementById("voiceModal").classList.add("hidden");
+    }
+
+    async function translateVoiceText() {
+      const input = document.getElementById("voiceInputText").value.trim();
+      const src = document.getElementById("voiceSourceLang").value;
+      const tgt = document.getElementById("voiceTargetLang").value;
+      const outEl = document.getElementById("voiceOutputText");
+      const t = UI_COPY[state.lang];
+
+      if (!input) {
+        outEl.textContent = "-";
+        return;
+      }
+      if (src === tgt) {
+        outEl.textContent = input;
+        return;
+      }
+
+      // 1) Offline built-in restaurant phrasebook match
+      const matched = QUICK_PHRASES.find((p) =>
+        Object.values(p).some((v) => v.toLowerCase().replace(/[?.!。？]/g, "") === input.toLowerCase().replace(/[?.!。？]/g, ""))
+      );
+      if (matched) {
+        outEl.textContent = matched[tgt];
+        return;
+      }
+
+      // 2) Built-in menu item name match
+      const menuMatch = menuItems.find((m) =>
+        m.name && Object.values(m.name).some((v) => v && v.toLowerCase() === input.toLowerCase())
+      );
+      if (menuMatch && menuMatch.name[tgt]) {
+        outEl.textContent = menuMatch.name[tgt];
+        return;
+      }
+
+      outEl.textContent = t.voiceTranslating;
+      const gSrc = src === "zh" ? "zh-CN" : src;
+      const gTgt = tgt === "zh" ? "zh-CN" : tgt;
+
+      try {
+        const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${gSrc}&tl=${gTgt}&dt=t&q=${encodeURIComponent(input)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const translated = Array.isArray(data && data[0]) ? data[0].map((seg) => seg[0]).join("") : "";
+          if (translated) {
+            outEl.textContent = translated;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const res2 = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(input)}&langpair=${gSrc}|${gTgt}`);
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2 && data2.responseData && data2.responseData.translatedText) {
+            outEl.textContent = data2.responseData.translatedText;
+            return;
+          }
+        }
+      } catch (e) {}
+
+      outEl.textContent = input;
+      showToast("Offline: showing original text.");
+    }
+
+    function toggleVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const t = UI_COPY[state.lang];
+      const statusEl = document.getElementById("voiceStatusText");
+
+      if (!SpeechRec) {
+        statusEl.textContent = t.voiceUnsupported;
+        showToast(t.voiceUnsupported);
+        return;
+      }
+
+      if (isListening && activeRecognition) {
+        activeRecognition.stop();
+        return;
+      }
+
+      const src = document.getElementById("voiceSourceLang").value;
+      activeRecognition = new SpeechRec();
+      activeRecognition.lang = SPEECH_LOCALES[src] || "ko-KR";
+      activeRecognition.interimResults = true;
+      activeRecognition.maxAlternatives = 1;
+
+      activeRecognition.onstart = () => {
+        isListening = true;
+        renderVoiceModal();
+        statusEl.textContent = t.voiceMicListening;
+      };
+
+      activeRecognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        document.getElementById("voiceInputText").value = transcript;
+        if (event.results[event.results.length - 1].isFinal) {
+          translateVoiceText().then(() => {
+            const tgt = document.getElementById("voiceTargetLang").value;
+            const out = document.getElementById("voiceOutputText").textContent;
+            if (out && out !== "-") speakText(out, tgt);
+          });
+        }
+      };
+
+      activeRecognition.onerror = (ev) => {
+        isListening = false;
+        renderVoiceModal();
+        statusEl.textContent = ev.error || "";
+      };
+
+      activeRecognition.onend = () => {
+        isListening = false;
+        renderVoiceModal();
+      };
+
+      activeRecognition.start();
+    }
+
+    document.getElementById("openVoiceTranslatorBtn").addEventListener("click", openVoiceModal);
+    document.getElementById("closeVoiceModalBtn").addEventListener("click", closeVoiceModal);
+    document.getElementById("voiceModal").addEventListener("click", (e) => { if (e.target.id === "voiceModal") closeVoiceModal(); });
+    document.getElementById("voiceSourceLang").addEventListener("change", () => { renderVoiceModal(); translateVoiceText(); });
+    document.getElementById("voiceTargetLang").addEventListener("change", () => { translateVoiceText(); });
+    document.getElementById("voiceSwapBtn").addEventListener("click", () => {
+      const srcEl = document.getElementById("voiceSourceLang");
+      const tgtEl = document.getElementById("voiceTargetLang");
+      const tmp = srcEl.value;
+      srcEl.value = tgtEl.value;
+      tgtEl.value = tmp;
+      const inEl = document.getElementById("voiceInputText");
+      const outEl = document.getElementById("voiceOutputText");
+      if (outEl.textContent && outEl.textContent !== "-") {
+        inEl.value = outEl.textContent;
+      }
+      renderVoiceModal();
+      translateVoiceText();
+    });
+    document.getElementById("voiceMicBtn").addEventListener("click", toggleVoiceRecognition);
+    document.getElementById("voiceTranslateBtn").addEventListener("click", translateVoiceText);
+    document.getElementById("voiceSpeakSourceBtn").addEventListener("click", () => {
+      speakText(document.getElementById("voiceInputText").value.trim(), document.getElementById("voiceSourceLang").value);
+    });
+    document.getElementById("voiceSpeakTargetBtn").addEventListener("click", () => {
+      const out = document.getElementById("voiceOutputText").textContent.trim();
+      if (out && out !== "-") speakText(out, document.getElementById("voiceTargetLang").value);
+    });
+
+    document.getElementById("detailSpeakBtn").addEventListener("click", () => {
+      const item = menuItems.find((m) => m.id === state.detailId);
+      if (item) speakText(item.name[state.lang] || item.name.ko, state.lang);
+    });
+
+    document.getElementById("modalSpeakOrderBtn").addEventListener("click", () => {
+      const entries = Object.entries(state.cart);
+      if (entries.length === 0) return;
+      const parts = entries.map(([id, qty]) => {
+        const item = menuItems.find((m) => m.id === id);
+        return item ? `${item.name.ko} ${qty}개` : "";
+      }).filter(Boolean);
+      speakText(parts.join(", ") + " 주세요.", "ko");
     });
 
     renderAll();
