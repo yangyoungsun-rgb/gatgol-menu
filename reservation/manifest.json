@@ -1,0 +1,19 @@
+{
+  "name": "갓골 예약 관리 (GATGOL)",
+  "short_name": "갓골 예약",
+  "description": "갓골(GATGOL KOREAN BBQ) 직원 전용 테이블 예약 관리 PWA",
+  "start_url": "/reservation/",
+  "scope": "/reservation/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6f8",
+  "theme_color": "#03c75a",
+  "icons": [
+    {
+      "src": "/reservation/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
