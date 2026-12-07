@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03c75a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>갓골(GATGOL) 직원용 예약 관리</title>
+  <link rel="manifest" href="/reservation/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/reservation/icon.svg" />
+  <link rel="stylesheet" href="/reservation/css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title-wrap">
+        <div class="app-title">🍖 갓골 예약 관리</div>
+        <div class="app-subtitle">총 13테이블 · 54석 (8번 6인석 · ±2시간 기준)</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="openSettingsBtn" title="매장 운영 설정">⚙️ 설정</button>
+        <button class="icon-btn" id="resetSampleBtn" title="샘플 데이터로 초기화">↻ 초기화</button>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main-content">
+      <!-- TAB 1: 예약 입력 -->
+      <section class="tab-panel active" id="tab-input">
+        <div id="availabilityBanner" class="preview-banner ok"></div>
+
+        <!-- 날짜 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">📅 날짜 선택</div>
+            <input type="date" id="inputDatePicker" class="date-picker-input" />
+          </div>
+          <div class="date-strip" id="dateStrip"></div>
+        </div>
+
+        <!-- 인원수 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">👥 인원수</div>
+            <div class="section-sub" id="guestSummaryText">총 4명</div>
+          </div>
+          <div class="stepper-grid">
+            <div class="stepper-box">
+              <div class="stepper-label"><span>성인</span><span>기본</span></div>
+              <div class="stepper-controls">
+                <button class="step-btn" data-step="adults:-1">−</button>
+                <span class="step-val" id="valAdults">4</span>
+                <button class="step-btn" data-step="adults:1">+</button>
+              </div>
+            </div>
+            <div class="stepper-box">
+              <div class="stepper-label"><span>유아</span><span>선택</span></div>
+              <div class="stepper-controls">
+                <button class="step-btn" data-step="kids:-1">−</button>
+                <span class="step-val" id="valKids">0</span>
+                <button class="step-btn" data-step="kids:1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 시간 선택 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">⏰ 시간 선택</div>
+            <div class="section-sub">±2시간 중복 자동 체크</div>
+          </div>
+          <div class="time-group-label">점심</div>
+          <div class="time-grid" id="lunchTimeGrid"></div>
+          <div class="time-group-label">저녁</div>
+          <div class="time-grid" id="dinnerTimeGrid"></div>
+        </div>
+
+        <!-- 테이블 선택 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">🪑 테이블 선택</div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-small primary" id="autoAssignBtn">✨ 자동 배정</button>
+              <button class="btn-small" id="clearTableBtn">해제</button>
+            </div>
+          </div>
+          <div class="section-sub" id="tableSelectionHint" style="margin-bottom:9px;"></div>
+          <div class="table-grid" id="inputTableGrid"></div>
+        </div>
+
+        <!-- 메뉴 구분 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">🥩 메뉴 구분</div>
+            <div class="section-sub">중복 선택 가능</div>
+          </div>
+          <div class="menu-grid">
+            <button class="menu-btn active" data-menu="생고기">🥩 생고기</button>
+            <button class="menu-btn" data-menu="양념">🍖 양념</button>
+          </div>
+        </div>
+
+        <!-- 예약자 & 간편 메모 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">📝 예약자 · 간편 메모</div>
+          </div>
+          <div class="input-row">
+            <input type="text" id="guestNameInput" class="text-input" placeholder="예약자명 입력 (예: 김철수)" />
+            <button class="btn-outline" id="openGuestSheetBtn">불러오기</button>
+          </div>
+          <div class="input-row">
+            <input type="tel" id="guestPhoneInput" class="text-input" placeholder="연락처 (선택 · 예: 010-1234-5678)" />
+          </div>
+          <div class="memo-tags" id="memoTagContainer"></div>
+          <input type="text" id="memoTextInput" class="text-input" style="width:100%;" placeholder="추가 메모 (선택 입력)" />
+        </div>
+
+        <button class="submit-btn" id="submitReservationBtn">예약 등록하기</button>
+      </section>
+
+      <!-- TAB 2: 테이블 현황 -->
+      <section class="tab-panel" id="tab-tables">
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title">🗺️ 실시간 테이블 현황 (13개)</div>
+            <span class="section-sub" id="floorSummaryBadge"></span>
+          </div>
+          <div class="input-row" style="margin-bottom:8px;">
+            <input type="date" id="floorDatePicker" class="text-input" style="padding:8px 10px;" />
+            <select id="floorTimeSelect" class="text-input" style="padding:8px 10px; max-width:130px;"></select>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn-small" data-floor-preset="12:00">점심 12:00</button>
+            <button class="btn-small" data-floor-preset="18:00">저녁 18:00</button>
+            <button class="btn-small primary" data-floor-preset="18:30">피크 18:30</button>
+            <button class="btn-small" data-floor-preset="19:30">저녁 19:30</button>
+          </div>
+          <div class="section-sub" style="margin-bottom:10px;">
+            빈 테이블 터치 → 바로 예약 입력 / 점유 테이블 터치 → 상세·수정·상태 변경
+          </div>
+          <div class="floor-grid" id="floorMapGrid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: 예약 캘린더 -->
+      <section class="tab-panel" id="tab-calendar">
+        <!-- 월간 미니 캘린더 -->
+        <div class="card">
+          <div class="cal-header">
+            <button class="btn-small" id="prevMonthBtn">◀</button>
+            <div class="cal-month" id="calMonthLabel"></div>
+            <button class="btn-small" id="nextMonthBtn">▶</button>
+          </div>
+          <div class="cal-weekdays">
+            <div style="color:#e11d48;">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:#2563eb;">토</div>
+          </div>
+          <div class="cal-days" id="calDaysGrid"></div>
+        </div>
+
+        <!-- 일일 요약 대시보드 -->
+        <div class="card">
+          <div class="section-head">
+            <div class="section-title" id="dashDateTitle">📊 일일 예약 현황</div>
+          </div>
+          <div class="dash-grid" id="dailyDashboard"></div>
+        </div>
+
+        <!-- 시간순 예약 카드 목록 -->
+        <div class="section-head" style="padding: 0 2px;">
+          <div class="section-title">📋 예약 목록 (시간순)</div>
+          <span class="section-sub" id="resListCount"></span>
+        </div>
+        <div id="reservationList"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-tab="input">
+        <span class="nav-ico">✍️</span>
+        <span>예약 입력</span>
+      </button>
+      <button class="nav-item" data-tab="tables">
+        <span class="nav-ico">🪑</span>
+        <span>테이블 현황</span>
+      </button>
+      <button class="nav-item" data-tab="calendar">
+        <span class="nav-ico">📅</span>
+        <span>예약 캘린더</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 기존 손님 불러오기 Bottom Sheet -->
+  <div class="sheet-backdrop" id="guestSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">👤 기존 예약 손님 불러오기</div>
+        <button class="btn-small" data-close-sheet="guestSheet">닫기</button>
+      </div>
+      <input type="text" id="guestSearchInput" class="text-input" style="width:100%; margin-bottom:10px;" placeholder="이름 또는 뒷자리 검색..." />
+      <div id="guestHistoryList"></div>
+    </div>
+  </div>
+
+  <!-- 테이블 점유 상세 Bottom Sheet -->
+  <div class="sheet-backdrop" id="detailSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title" id="detailSheetTitle">예약 상세</div>
+        <button class="btn-small" data-close-sheet="detailSheet">닫기</button>
+      </div>
+      <div id="detailSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- 기존 예약 수정 Bottom Sheet -->
+  <div class="sheet-backdrop" id="editSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">✏️ 예약 내용 수정</div>
+        <button class="btn-small" data-close-sheet="editSheet">닫기</button>
+      </div>
+      <div id="editSheetBody"></div>
+    </div>
+  </div>
+
+  <!-- 매장 운영 설정 Bottom Sheet -->
+  <div class="sheet-backdrop" id="settingsSheet">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">⚙️ 매장 운영 설정</div>
+        <button class="btn-small" data-close-sheet="settingsSheet">닫기</button>
+      </div>
+      <div id="settingsSheetBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="/reservation/js/app.js"></script>
+</body>
+</html>

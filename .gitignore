@@ -1,6 +1,9 @@
 .DS_Store
 .vercel
 node_modules/
+.env
+.env.*
+*service-account*.json
 
 # Design references, handover archives & large print exports (kept locally)
 05_핀터레스트_레퍼런스/
